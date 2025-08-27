@@ -40,6 +40,7 @@ const TextButton = ({
                 }) as keyof typeof textButtonState
               ],
               !icon && textButtonStyles.textDecoration,
+              textButtonStyles.text,
             ]}
           >
             {text}

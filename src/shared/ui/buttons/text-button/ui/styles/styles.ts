@@ -1,6 +1,7 @@
 import { StyleSheet } from "react-native";
 
 import { PALETTE } from "../../../../../assets/styles/palette";
+import { TYPOGRAPHY } from "../../../../../assets/styles/typography";
 
 export const textButtonState = StyleSheet.create({
   primary_initial: {
@@ -37,5 +38,8 @@ export const textButtonStyles = StyleSheet.create({
   textDecoration: {
     textDecorationLine: "underline",
     textDecorationStyle: "solid",
+  },
+  text: {
+    ...TYPOGRAPHY.Body4_Regular_18,
   },
 });
