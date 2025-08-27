@@ -1,0 +1,41 @@
+import { StyleSheet } from "react-native";
+
+import { PALETTE } from "../../../../../assets/styles/palette";
+
+export const textButtonState = StyleSheet.create({
+  primary_initial: {
+    color: PALETTE["light"].controlTextButtonAccentInitial,
+    textDecorationColor: PALETTE["light"].controlTextButtonAccentInitial,
+  },
+  primary_pressed: {
+    color: PALETTE["light"].controlTextButtonAccentPressed,
+    textDecorationColor: PALETTE["light"].controlTextButtonAccentInitial,
+  },
+  primary_disabled: {
+    color: PALETTE["light"].controlTextButtonAccentDisabled,
+    textDecorationColor: PALETTE["light"].controlTextButtonAccentDisabled,
+  },
+
+  secondary_initial: {
+    backgroundColor: PALETTE["light"].controlSecondaryInitial,
+  },
+  secondary_pressed: {
+    backgroundColor: PALETTE["light"].controlSecondaryPressed,
+  },
+  secondary_disabled: {
+    backgroundColor: PALETTE["light"].controlSecondaryDisabled,
+  },
+});
+
+export const textButtonStyles = StyleSheet.create({
+  base: {
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 8,
+  },
+  textDecoration: {
+    textDecorationLine: "underline",
+    textDecorationStyle: "solid",
+  },
+});
