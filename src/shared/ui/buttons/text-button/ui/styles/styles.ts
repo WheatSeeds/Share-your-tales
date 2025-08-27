@@ -17,13 +17,13 @@ export const textButtonState = StyleSheet.create({
   },
 
   secondary_initial: {
-    backgroundColor: PALETTE["light"].controlSecondaryInitial,
+    backgroundColor: PALETTE["light"].controlTextButtonInitial,
   },
   secondary_pressed: {
-    backgroundColor: PALETTE["light"].controlSecondaryPressed,
+    backgroundColor: PALETTE["light"].controlTextButtonAccentPressed,
   },
   secondary_disabled: {
-    backgroundColor: PALETTE["light"].controlSecondaryDisabled,
+    backgroundColor: PALETTE["light"].controlTextButtonAccentDisabled,
   },
 });
 
