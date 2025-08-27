@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 
-import { PALETTE } from "../../../../assets/styles/palette";
-import { TYPOGRAPHY } from "../../../../assets/styles/typography";
+import { PALETTE } from "../../../../../assets/styles/palette";
+import { TYPOGRAPHY } from "../../../../../assets/styles/typography";
 
 export const buttonSize = StyleSheet.create({
   large: { width: 343, height: 56, borderRadius: 21 },

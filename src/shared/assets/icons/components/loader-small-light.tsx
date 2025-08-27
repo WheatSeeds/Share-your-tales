@@ -2,12 +2,7 @@ import * as React from "react";
 import type { SvgProps } from "react-native-svg";
 import { Circle, Path, Svg } from "react-native-svg";
 const SvgLoaderSmallLight = (props: SvgProps) => (
-  <Svg
-    width={props.width ?? 21}
-    height={props.height ?? 20}
-    fill="none"
-    {...props}
-  >
+  <Svg width={21} height={20} fill="none" {...props}>
     <Circle
       opacity={0.5}
       cx={10.5}
@@ -23,5 +18,4 @@ const SvgLoaderSmallLight = (props: SvgProps) => (
     />
   </Svg>
 );
-
 export default SvgLoaderSmallLight;

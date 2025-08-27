@@ -1,16 +1,6 @@
 import * as React from "react";
 import type { SvgProps } from "react-native-svg";
-import {
-  Circle,
-  ClipPath,
-  Defs,
-  G,
-  LinearGradient,
-  Path,
-  Rect,
-  Stop,
-  Svg,
-} from "react-native-svg";
+import { Circle, Path, Svg } from "react-native-svg";
 const SvgLoaderSmallDark = (props: SvgProps) => (
   <Svg width={21} height={20} fill="none" {...props}>
     <Circle

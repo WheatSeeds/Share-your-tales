@@ -1,9 +1,9 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { getLoaderComponent } from "../utils/get-button-loader";
-import { getButtonState } from "../utils/get-button-state";
-import Loader from "../utils/loader/ui/loader";
+import { getLoaderComponent } from "../../utils/get-button-loader";
+import { getButtonState } from "../../utils/get-button-state";
+import Loader from "../../utils/loader/ui/loader";
 import {
   buttonSize,
   buttonState,
