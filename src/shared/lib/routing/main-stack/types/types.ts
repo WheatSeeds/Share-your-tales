@@ -8,4 +8,5 @@ export type FavoritesStackParamList = {
 
 export type MyPostsStackParamList = {
   MyPostsFeed: undefined;
+  CreatePost: undefined;
 };
