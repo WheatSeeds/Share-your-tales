@@ -15,7 +15,7 @@ const PostActions = ({ likesCount, postId, isLiked }: PostActionsProps) => {
   return (
     <View style={styles.root}>
       <LikeButton likesCount={likesCount} isLiked={isLiked} postId={postId} />
-      <ShareButton />
+      <ShareButton postId={postId} />
     </View>
   );
 };
