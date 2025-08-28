@@ -35,7 +35,11 @@ const Post = ({ variant = "preview", postId }: PostProps) => {
       {variant === "details" && <Text>{data.post.description}</Text>}
       <View style={styles.footer}>
         <PostAuthor author={data.post.author} />
-        <PostActions likesCount={data.post.likesCount} />
+        <PostActions
+          likesCount={data.post.likesCount}
+          isLiked={data.post.isLiked}
+          postId={data.post.id}
+        />
       </View>
     </View>
   );

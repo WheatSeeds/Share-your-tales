@@ -1,5 +1,5 @@
 import React, { ReactElement } from "react";
-import { Pressable } from "react-native";
+import { Pressable, StyleProp, ViewStyle } from "react-native";
 import { SvgProps } from "react-native-svg";
 
 import { getButtonState } from "../../utils/get-button-state";
@@ -16,6 +16,7 @@ type IconButtonProps = {
   icon?: ReactElement<SvgProps>;
   isDisable?: boolean;
   onPress?: () => void;
+  style?: StyleProp<ViewStyle>;
 };
 
 export const IconButton = ({
@@ -24,6 +25,7 @@ export const IconButton = ({
   icon,
   isDisable = false,
   onPress,
+  style,
   ...props
 }: IconButtonProps) => {
   return (
@@ -40,6 +42,7 @@ export const IconButton = ({
         ],
         iconButtonSize[size],
         iconButtonStyles.base,
+        style,
       ]}
       disabled={isDisable}
       onPress={onPress}

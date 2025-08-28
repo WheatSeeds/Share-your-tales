@@ -7,12 +7,14 @@ import { styles } from "./styles/styles";
 
 type PostActionsProps = {
   likesCount: number;
+  postId: string;
+  isLiked: boolean;
 };
 
-const PostActions = ({ likesCount }: PostActionsProps) => {
+const PostActions = ({ likesCount, postId, isLiked }: PostActionsProps) => {
   return (
     <View style={styles.root}>
-      <LikeButton likesCount={likesCount} />
+      <LikeButton likesCount={likesCount} isLiked={isLiked} postId={postId} />
       <ShareButton />
     </View>
   );
