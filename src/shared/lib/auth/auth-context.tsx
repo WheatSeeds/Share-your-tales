@@ -49,5 +49,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
 export const useAuth = () => {
   const ctx = useContext(AuthContext);
+  if (!ctx) {
+    throw new Error("AuthContext error");
+  }
   return ctx;
 };
