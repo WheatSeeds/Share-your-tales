@@ -1,19 +1,15 @@
 import { NavigationContainer } from "@react-navigation/native";
 
-import Button from "../../ui/buttons/button/ui/button";
 import { AuthProvider, useAuth } from "../auth/auth-context";
 import { AuthStack } from "./auth-stack/auth-stack";
+import MainStack from "./main-stack/main-stack";
 
 const Navigator = () => {
-  const { isAuth, logout } = useAuth();
+  const { isAuth } = useAuth();
 
   return (
     <NavigationContainer>
-      {isAuth ? (
-        <Button text="logout" size="small" variant="primary" onPress={logout} />
-      ) : (
-        <AuthStack />
-      )}
+      {isAuth ? <MainStack /> : <AuthStack />}
     </NavigationContainer>
   );
 };
