@@ -6,15 +6,15 @@ import Avatar from "../../../../shared/ui/avatar/ui/avatar";
 import { styles } from "./styles/styles";
 
 type PostAuthorProps = {
-  author: UserModel;
+  author: UserModel | undefined;
 };
 
 const PostAuthor = ({ author }: PostAuthorProps) => {
   return (
     <View style={styles.root}>
-      <Avatar size={"small"} imageUrl={author.avatarUrl || ""} />
+      <Avatar size={"small"} imageUrl={author?.avatarUrl || ""} />
       <Text style={styles.name}>
-        {author.firstName} {author.lastName}
+        {author?.firstName} {author?.lastName}
       </Text>
     </View>
   );

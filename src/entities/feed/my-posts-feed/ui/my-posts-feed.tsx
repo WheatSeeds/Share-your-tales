@@ -22,6 +22,7 @@ const MyPostsFeed = () => {
         emptyComponent={
           <EmptyComponent text={"You haven't posted any posts yet"} />
         }
+        isSwipe={true}
       />
       <CreateButton />
     </>
