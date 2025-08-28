@@ -13,7 +13,7 @@ const KeyboardWrapper = ({ children }: Props) => {
 
   return (
     <KeyboardAvoidingView
-      style={styles.flex}
+      style={[styles.flex, styles.root]}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       keyboardVerticalOffset={0}
     >

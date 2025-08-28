@@ -11,7 +11,7 @@ export const schema = z.object({
     .trim()
     .min(80, { message: "Description is too short" })
     .max(1000, { message: "Description is too long" }),
-  mediaUrl: z.string().trim(),
+  mediaUrl: z.string().trim().min(1),
 });
 
 export type FormValues = z.infer<typeof schema>;

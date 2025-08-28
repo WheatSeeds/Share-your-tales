@@ -18,6 +18,7 @@ export interface BaseInputProps extends Omit<TextInputProps, "style"> {
   hasErrorIcon?: boolean;
   hasError?: boolean;
   hasSuccess?: boolean;
+  isMultiline?: boolean;
 }
 
 export const BaseInput = forwardRef<TextInput, BaseInputProps>(
@@ -35,11 +36,15 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
       isLoading,
       hasError,
       hasSuccess,
+      isMultiline = false,
       ...props
     },
     ref,
   ) => {
     const [isFocused, setIsFocused] = useState(false);
+    const [inputHeight, setInputHeight] = useState<number | undefined>(
+      undefined,
+    );
 
     const isError = Boolean(errorMessage) || hasError;
     const isSuccess = Boolean(successMessage) || hasSuccess;
@@ -74,6 +79,9 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
                   isFocused,
                   isEditable: !editable,
                 }),
+                minHeight: isMultiline ? 40 : undefined,
+                height: isMultiline ? inputHeight : undefined,
+                textAlignVertical: isMultiline ? "top" : "center",
               },
             ]}
             value={value}
@@ -83,6 +91,10 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
             placeholderTextColor={PALETTE["light"].textTertiary}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
+            multiline={isMultiline}
+            onContentSizeChange={(e) =>
+              isMultiline && setInputHeight(e.nativeEvent.contentSize.height)
+            }
             {...props}
           />
 
@@ -111,5 +123,3 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
     );
   },
 );
-
-BaseInput.displayName = "BaseInput";
