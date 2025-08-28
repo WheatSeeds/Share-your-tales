@@ -1,6 +1,9 @@
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
 import React from "react";
-import { Image, Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 
+import { MainStackParamList } from "../../../shared/lib/routing/main-stack/types/types";
 import { formatDate } from "../../../shared/utils/format-date";
 import PostActions from "../../../widgets/post/post-actions/ui/post-actions";
 import PostAuthor from "../../../widgets/post/post-author/ui/post-author";
@@ -13,17 +16,18 @@ type PostProps = {
 };
 
 const Post = ({ variant = "preview", postId }: PostProps) => {
-  const { data } = useGetPostQuery({
-    variables: { id: postId },
-  });
+  const { data } = useGetPostQuery({ variables: { id: postId } });
+  const navigation = useNavigation<StackNavigationProp<MainStackParamList>>();
 
   if (!data) return null;
 
-  return (
-    <View style={[variant === "preview" ? styles.preview : null]}>
+  const Content = (
+    <View style={[variant === "preview" ? styles.preview : styles.details]}>
       <View style={styles.header}>
         {variant === "preview" && (
-          <Text style={styles.title}>{data.post.title}</Text>
+          <Text style={styles.title} numberOfLines={1} ellipsizeMode="tail">
+            {data.post.title}
+          </Text>
         )}
         <Text style={styles.date}>{formatDate(data.post.createdAt)}</Text>
       </View>
@@ -32,7 +36,9 @@ const Post = ({ variant = "preview", postId }: PostProps) => {
         source={{ uri: data.post.mediaUrl }}
         resizeMode="cover"
       />
-      {variant === "details" && <Text>{data.post.description}</Text>}
+      {variant === "details" && (
+        <Text style={styles.content}>{data.post.description}</Text>
+      )}
       <View style={styles.footer}>
         <PostAuthor author={data.post.author} />
         <PostActions
@@ -43,6 +49,16 @@ const Post = ({ variant = "preview", postId }: PostProps) => {
       </View>
     </View>
   );
+
+  if (variant === "preview") {
+    return (
+      <Pressable onPress={() => navigation.navigate("PostDetails", { postId })}>
+        {Content}
+      </Pressable>
+    );
+  }
+
+  return Content;
 };
 
 export default Post;

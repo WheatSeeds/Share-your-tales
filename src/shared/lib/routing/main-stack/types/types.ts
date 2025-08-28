@@ -1,5 +1,7 @@
 export type MainStackParamList = {
   MainFeed: undefined;
+  Tabbar: undefined;
+  PostDetails: { postId: string };
 };
 
 export type FavoritesStackParamList = {
