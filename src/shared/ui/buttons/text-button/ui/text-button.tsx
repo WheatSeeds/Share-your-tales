@@ -1,30 +1,24 @@
 import React, { ReactNode } from "react";
-import { Pressable, Text } from "react-native";
+import { Pressable, PressableProps, Text } from "react-native";
 
 import { getButtonState } from "../../utils/get-button-state";
 import { textButtonState, textButtonStyles } from "./styles/styles";
 
-type ButtonProps = {
+type ButtonProps = PressableProps & {
   variant?: "primary" | "secondary";
   icon?: ReactNode;
   text?: string;
-  isDisable?: boolean;
-  onPress?: () => void;
 };
 
 const TextButton = ({
   text,
   icon,
-  isDisable = false,
-  onPress,
+  disabled = false,
   variant = "primary",
+  ...props
 }: ButtonProps) => {
   return (
-    <Pressable
-      onPress={onPress}
-      disabled={isDisable}
-      style={textButtonStyles.base}
-    >
+    <Pressable style={textButtonStyles.base} {...props}>
       {({ pressed }) => (
         <>
           {icon}
@@ -34,8 +28,7 @@ const TextButton = ({
                 getButtonState({
                   variant,
                   isLoading: false,
-                  isDisable,
-                  isDelete: false,
+                  isDisable: !!disabled,
                   pressed,
                 }) as keyof typeof textButtonState
               ],

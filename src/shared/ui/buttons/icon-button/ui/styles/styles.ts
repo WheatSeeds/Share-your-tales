@@ -31,13 +31,13 @@ export const iconButtonBgState = StyleSheet.create({
   },
 
   tertiary_initial: {
-    backgroundColor: "rgba(0, 0, 0, 0)",
+    backgroundColor: "transparent",
   },
   tertiary_pressed: {
-    backgroundColor: "rgba(0, 0, 0, 0)",
+    backgroundColor: "transparent",
   },
   tertiary_disabled: {
-    backgroundColor: "rgba(0, 0, 0, 0)",
+    backgroundColor: "transparent",
   },
 });
 
