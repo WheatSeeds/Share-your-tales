@@ -41,6 +41,11 @@
         }
       ],
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "140159fa-e5cd-4439-9970-aaf15b56264e"
+      }
+    }
   }
 }
