@@ -45,7 +45,12 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
     const isSuccess = Boolean(successMessage) || hasSuccess;
     const captionText = errorMessage || successMessage || captionMessage;
     const hasCaption = Boolean(captionText);
-
+    const state = getInputState({
+      isError,
+      isSuccess,
+      isFocused,
+      isEditable: editable,
+    });
     return (
       <View style={styles.root}>
         {label && <Text style={[styles.label]}>{label}</Text>}
@@ -54,12 +59,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
           style={[
             styles.inputWrapper,
             {
-              borderBottomColor: getInputState({
-                isError,
-                isSuccess,
-                isFocused,
-                isEditable: !editable,
-              }),
+              borderBottomColor: state,
             },
           ]}
         >
@@ -68,12 +68,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
             style={[
               styles.input,
               {
-                color: getInputState({
-                  isError,
-                  isSuccess,
-                  isFocused,
-                  isEditable: !editable,
-                }),
+                color: state,
               },
             ]}
             value={value}
@@ -89,12 +84,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
           <View style={styles.contentRight}>
             {contentRight ? (
               React.cloneElement(contentRight, {
-                fill: getInputState({
-                  isError,
-                  isSuccess,
-                  isFocused,
-                  isEditable: !editable,
-                }),
+                fill: state,
               })
             ) : hasSuccess ? (
               <SvgInputCheck />
