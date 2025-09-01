@@ -20,7 +20,7 @@ export const buttonState = StyleSheet.create({
     backgroundColor: PALETTE["light"].controlPrimaryInitial,
   },
   primary_disabled: {
-    backgroundColor: PALETTE["light"].controlPrimaryLoading,
+    backgroundColor: PALETTE["light"].controlPrimaryDisabled,
   },
   primary_delete: {
     backgroundColor: PALETTE["light"].controlPrimaryDisabled,
