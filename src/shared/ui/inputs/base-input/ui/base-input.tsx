@@ -3,9 +3,9 @@ import { Text, TextInput, TextInputProps, View } from "react-native";
 import { SvgProps } from "react-native-svg";
 
 import SvgInputCheck from "../../../../assets/icons/components/input-check";
-import { PALETTE } from "../../../../assets/styles/palette";
+import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import { getInputState } from "../../utils/get-input-state";
-import { styles } from "./styles/styles";
+import { getStyles } from "./styles/get-styles";
 
 export interface BaseInputProps extends Omit<TextInputProps, "style"> {
   label?: string;
@@ -51,34 +51,42 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
     const captionText = errorMessage || successMessage || captionMessage;
     const hasCaption = Boolean(captionText);
 
+    const { theme } = useTheme();
+    const {
+      root,
+      labelStyles,
+      inputWrapper,
+      input,
+      contentRightStyles,
+      caption,
+      captionError,
+    } = getStyles({ theme });
+    const state = getInputState({
+      isError,
+      isSuccess,
+      isFocused,
+      isEditable: editable,
+      theme,
+    });
+
     return (
-      <View style={styles.root}>
-        {label && <Text style={[styles.label]}>{label}</Text>}
+      <View style={root}>
+        {label && <Text style={labelStyles}>{label}</Text>}
 
         <View
           style={[
-            styles.inputWrapper,
+            inputWrapper,
             {
-              borderBottomColor: getInputState({
-                isError,
-                isSuccess,
-                isFocused,
-                isEditable: !editable,
-              }),
+              borderBottomColor: state,
             },
           ]}
         >
           <TextInput
             ref={ref}
             style={[
-              styles.input,
+              input,
               {
-                color: getInputState({
-                  isError,
-                  isSuccess,
-                  isFocused,
-                  isEditable: !editable,
-                }),
+                color: state,
                 minHeight: isMultiline ? 40 : undefined,
                 height: isMultiline ? inputHeight : undefined,
                 textAlignVertical: isMultiline ? "top" : "center",
@@ -88,7 +96,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
             editable={editable && !isLoading}
             onChangeText={onChangeText}
             placeholder={placeholder}
-            placeholderTextColor={PALETTE["light"].textTertiary}
+            placeholderTextColor={theme.color.textTertiary}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             multiline={isMultiline}
@@ -98,15 +106,10 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
             {...props}
           />
 
-          <View style={styles.contentRight}>
+          <View style={contentRightStyles}>
             {contentRight ? (
               React.cloneElement(contentRight, {
-                fill: getInputState({
-                  isError,
-                  isSuccess,
-                  isFocused,
-                  isEditable: !editable,
-                }),
+                fill: state,
               })
             ) : hasSuccess ? (
               <SvgInputCheck />
@@ -115,9 +118,7 @@ export const BaseInput = forwardRef<TextInput, BaseInputProps>(
         </View>
 
         {hasCaption && (
-          <Text style={[styles.caption, isError && styles.captionError]}>
-            {captionText}
-          </Text>
+          <Text style={[caption, isError && captionError]}>{captionText}</Text>
         )}
       </View>
     );

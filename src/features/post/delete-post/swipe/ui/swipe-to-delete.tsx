@@ -5,7 +5,7 @@ import { Swipeable } from "react-native-gesture-handler";
 import { GetMyPostsDocument } from "../../../../../entities/feed/my-posts-feed/api/get-my-posts.generated";
 import DeleteButton from "../../../../../shared/ui/buttons/delete-button/ui/delete-button";
 import { useDeletePostMutation } from "../../api/delete-post.generated";
-import { styles } from "./styles/styles";
+import { getStyles } from "./styles/get-styles";
 
 type SwipeToDeleteProps = {
   children: React.ReactNode;
@@ -17,8 +17,10 @@ export const SwipeToDelete = ({ children, postId }: SwipeToDeleteProps) => {
     variables: { id: postId },
     refetchQueries: [GetMyPostsDocument],
   });
+  const { root } = getStyles({});
+
   const renderRightActions = () => (
-    <View style={styles.root}>
+    <View style={root}>
       <DeleteButton onPress={deletePost} />
     </View>
   );

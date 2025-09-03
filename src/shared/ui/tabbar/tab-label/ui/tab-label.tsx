@@ -1,22 +1,17 @@
 import React from "react";
 import { Text } from "react-native";
 
-import { PALETTE } from "../../../../assets/styles/palette";
-import { TYPOGRAPHY } from "../../../../assets/styles/typography";
+import { useTheme } from "../../../../hooks/use-theme/use-theme";
+import { getStyles } from "./styles/get-styles";
 
 type TabLabelProps = {
   label: string;
   focused: boolean;
 };
-export const TabLabel = ({ label, focused }: TabLabelProps) => (
-  <Text
-    style={{
-      ...TYPOGRAPHY.Caption1_Regular_12,
-      color: focused
-        ? PALETTE["light"].textPositive
-        : PALETTE["light"].textTertiary,
-    }}
-  >
-    {label}
-  </Text>
-);
+export const TabLabel = ({ label, focused }: TabLabelProps) => {
+  const { theme } = useTheme();
+  const { root, focusedColor, defaultColor } = getStyles({ theme });
+  return (
+    <Text style={[root, focused ? focusedColor : defaultColor]}>{label}</Text>
+  );
+};

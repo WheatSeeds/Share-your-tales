@@ -2,18 +2,21 @@ import React from "react";
 import { Text, View } from "react-native";
 
 import { UserModel } from "../../../../shared/api/types";
+import { useTheme } from "../../../../shared/hooks/use-theme/use-theme";
 import Avatar from "../../../../shared/ui/avatar/ui/avatar";
-import { styles } from "./styles/styles";
+import { getStyles } from "./styles/get-styles";
 
 type PostAuthorProps = {
   author: UserModel | undefined;
 };
 
 const PostAuthor = ({ author }: PostAuthorProps) => {
+  const { theme } = useTheme();
+  const { root, name } = getStyles({ theme });
   return (
-    <View style={styles.root}>
+    <View style={root}>
       <Avatar size={"small"} imageUrl={author?.avatarUrl || ""} />
-      <Text style={styles.name}>
+      <Text style={name}>
         {author?.firstName} {author?.lastName}
       </Text>
     </View>

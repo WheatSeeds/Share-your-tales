@@ -5,10 +5,11 @@ import React from "react";
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useTheme } from "../../../shared/hooks/use-theme/use-theme";
 import Button from "../../../shared/ui/buttons/button/ui/button";
 import TextButton from "../../../shared/ui/buttons/text-button/ui/text-button";
 import KeyboardWrapper from "../../keyboard-wrapper/ui/keyboard-wrapper";
-import { styles } from "./styles/styles";
+import { getStyles } from "./styles/get-styles";
 
 type FormProps = {
   title: string;
@@ -35,23 +36,35 @@ const AuthForm = ({
 
   const navigation = useNavigation<AuthNavigation>();
   const route = useRoute<AuthRoute>();
+  const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
+  const {
+    root,
+    header,
+    titleStyles,
+    text,
+    textLink,
+    subtitle,
+    fields,
+    buttons,
+  } = getStyles({
+    theme,
+    style: { marginBottom: insets.bottom },
+  });
 
   const isSignUp = route.name === "Sign-up";
-  const insets = useSafeAreaInsets();
   return (
-    <View style={styles.root}>
+    <View style={root}>
       <KeyboardWrapper>
-        <View style={[styles.header]}>
-          <Text style={[styles.title]}>{title}</Text>
-          <Text style={[styles.subtitle]}>
-            You will be able to fully communicate
-          </Text>
+        <View style={header}>
+          <Text style={titleStyles}>{title}</Text>
+          <Text style={subtitle}>You will be able to fully communicate</Text>
         </View>
-        <View style={styles.fields}>{children}</View>
+        <View style={fields}>{children}</View>
       </KeyboardWrapper>
-      <View style={[styles.buttons, { marginBottom: insets.bottom }]}>
-        <View style={styles.textLink}>
-          <Text style={styles.text}>
+      <View style={buttons}>
+        <View style={textLink}>
+          <Text style={text}>
             {isSignUp ? "Already have an account? " : "No account?"}
           </Text>
           <TextButton

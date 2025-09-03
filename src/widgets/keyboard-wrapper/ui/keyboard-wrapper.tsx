@@ -2,7 +2,8 @@ import React from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { styles } from "./styles/styles";
+import { useTheme } from "../../../shared/hooks/use-theme/use-theme";
+import { getStyles } from "./styles/get-styles";
 
 type Props = {
   children: React.ReactNode;
@@ -10,22 +11,23 @@ type Props = {
 
 const KeyboardWrapper = ({ children }: Props) => {
   const insets = useSafeAreaInsets();
-
+  const { theme } = useTheme();
+  const { root, flex, scroll } = getStyles({
+    theme,
+    style: { paddingBottom: insets.bottom },
+  });
   return (
     <KeyboardAvoidingView
-      style={[styles.flex, styles.root]}
+      style={[flex, root]}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       keyboardVerticalOffset={0}
     >
       <ScrollView
-        contentContainerStyle={[
-          styles.scroll,
-          { paddingBottom: insets.bottom },
-        ]}
+        contentContainerStyle={scroll}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.flex}>{children}</View>
+        <View style={flex}>{children}</View>
       </ScrollView>
     </KeyboardAvoidingView>
   );

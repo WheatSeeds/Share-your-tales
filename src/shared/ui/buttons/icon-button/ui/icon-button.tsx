@@ -1,67 +1,56 @@
 import React, { ReactElement } from "react";
-import { Pressable, StyleProp, ViewStyle } from "react-native";
+import { Pressable, PressableProps } from "react-native";
 import { SvgProps } from "react-native-svg";
 
+import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import { getButtonState } from "../../utils/get-button-state";
-import {
-  iconButtonBgState,
-  iconButtonSize,
-  iconButtonState,
-  iconButtonStyles,
-} from "./styles/styles";
+import { ButtonStatus, getStyles } from "./styles/get-styles";
 
-type IconButtonProps = {
+type IconButtonProps = PressableProps & {
   size: "large" | "medium" | "small" | "extra_small";
   variant: "primary" | "secondary" | "tertiary";
-  icon?: ReactElement<SvgProps>;
-  isDisable?: boolean;
-  onPress?: () => void;
-  style?: StyleProp<ViewStyle>;
+  icon: ReactElement<SvgProps>;
 };
 
 export const IconButton = ({
-  variant,
   size,
+  variant,
   icon,
-  isDisable = false,
-  onPress,
-  style,
+  disabled = false,
   ...props
 }: IconButtonProps) => {
+  const { theme } = useTheme();
   return (
     <Pressable
-      style={({ pressed }) => [
-        iconButtonBgState[
-          getButtonState({
-            variant,
+      style={({ pressed }) => {
+        const { container } = getStyles({
+          theme,
+          variant,
+          size,
+          status: getButtonState({
             isLoading: false,
-            isDisable,
-            isDelete: false,
+            isDisable: !!disabled,
             pressed,
-          }) as keyof typeof iconButtonBgState
-        ],
-        iconButtonSize[size],
-        iconButtonStyles.base,
-        style,
-      ]}
-      disabled={isDisable}
-      onPress={onPress}
+          }) as ButtonStatus,
+        });
+        return container;
+      }}
       {...props}
     >
-      {({ pressed }) =>
-        icon &&
-        React.cloneElement(icon, {
-          fill: iconButtonState[
-            getButtonState({
-              variant,
-              isLoading: false,
-              isDisable,
-              isDelete: false,
-              pressed,
-            }) as keyof typeof iconButtonState
-          ],
-        })
-      }
+      {({ pressed }) => {
+        const { iconColor } = getStyles({
+          theme,
+          variant,
+          size,
+          status: getButtonState({
+            isLoading: false,
+            isDisable: !!disabled,
+            pressed,
+          }) as ButtonStatus,
+        });
+
+        return React.cloneElement(icon, { fill: iconColor });
+      }}
     </Pressable>
   );
 };

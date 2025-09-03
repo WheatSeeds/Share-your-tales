@@ -2,7 +2,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { PALETTE } from "../../../assets/styles/palette";
+import { useTheme } from "../../../hooks/use-theme/use-theme";
 import { tabsConfig } from "../model/tabs-config";
 import { TabLabel } from "../tab-label/ui/tab-label";
 import { tabBarOptions } from "../types/types";
@@ -11,14 +11,18 @@ const Tab = createBottomTabNavigator();
 
 export const Tabbar = () => {
   const insets = useSafeAreaInsets();
-
+  const { theme } = useTheme();
   return (
     <Tab.Navigator
       screenOptions={{
         ...tabBarOptions,
         tabBarStyle: [
           tabBarOptions.tabBarStyle,
-          { paddingBottom: insets.bottom, height: 66 + insets.bottom },
+          {
+            paddingBottom: insets.bottom,
+            height: 66 + insets.bottom,
+            backgroundColor: theme.color.bgPrimary,
+          },
         ],
       }}
     >
@@ -34,9 +38,7 @@ export const Tabbar = () => {
             tabBarIcon: ({ focused }) => (
               <Icon
                 fill={
-                  focused
-                    ? PALETTE["light"].textPositive
-                    : PALETTE["light"].textTertiary
+                  focused ? theme.color.textPositive : theme.color.textTertiary
                 }
               />
             ),

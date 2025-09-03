@@ -1,63 +1,72 @@
 import { StyleSheet } from "react-native";
 
-import { PALETTE } from "../../../../../assets/styles/palette";
+import { Theme } from "../../../../../lib/theme/types/types";
 
-export const iconButtonSize = StyleSheet.create({
-  large: { width: 56, height: 56, borderRadius: 32 },
-  medium: { width: 38, height: 38, borderRadius: 20 },
-  small: { width: 29, height: 29, borderRadius: 20 },
-  extra_small: { width: 24, height: 24 },
-});
+export const createStyles = (theme: Theme) => {
+  const iconButtonSize = StyleSheet.create({
+    large: { width: 56, height: 56, borderRadius: 32 },
+    medium: { width: 38, height: 38, borderRadius: 20 },
+    small: { width: 29, height: 29, borderRadius: 20 },
+    extra_small: { width: 24, height: 24 },
+  });
 
-export const iconButtonBgState = StyleSheet.create({
-  primary_initial: {
-    backgroundColor: PALETTE["light"].controlPrimaryInitial,
-  },
-  primary_pressed: {
-    backgroundColor: PALETTE["light"].controlPrimaryPressed,
-  },
-  primary_disabled: {
-    backgroundColor: PALETTE["light"].controlPrimaryLoading,
-  },
+  const iconButtonBgState = StyleSheet.create({
+    primary_initial: {
+      backgroundColor: theme.color.controlPrimaryInitial,
+    },
+    primary_pressed: {
+      backgroundColor: theme.color.controlPrimaryPressed,
+    },
+    primary_disabled: {
+      backgroundColor: theme.color.controlPrimaryLoading,
+    },
 
-  secondary_initial: {
-    backgroundColor: PALETTE["light"].bgTertiary,
-  },
-  secondary_pressed: {
-    backgroundColor: PALETTE["light"].controlPrimaryPressed,
-  },
-  secondary_disabled: {
-    backgroundColor: PALETTE["light"].bgTertiary,
-  },
+    secondary_initial: {
+      backgroundColor: theme.color.bgTertiary,
+    },
+    secondary_pressed: {
+      backgroundColor: theme.color.controlPrimaryPressed,
+    },
+    secondary_disabled: {
+      backgroundColor: theme.color.bgTertiary,
+    },
 
-  tertiary_initial: {
-    backgroundColor: "rgba(0, 0, 0, 0)",
-  },
-  tertiary_pressed: {
-    backgroundColor: "rgba(0, 0, 0, 0)",
-  },
-  tertiary_disabled: {
-    backgroundColor: "rgba(0, 0, 0, 0)",
-  },
-});
+    tertiary_initial: {
+      backgroundColor: "transparent",
+    },
+    tertiary_pressed: {
+      backgroundColor: "transparent",
+    },
+    tertiary_disabled: {
+      backgroundColor: "transparent",
+    },
+  });
 
-export const iconButtonState = {
-  primary_initial: PALETTE["light"].iconContrast,
-  primary_pressed: PALETTE["light"].iconAccent,
-  primary_disabled: PALETTE["light"].iconSecondary,
+  const iconButtonIcon = {
+    primary_initial: theme.color.iconContrast,
+    primary_pressed: theme.color.iconAccent,
+    primary_disabled: theme.color.iconSecondary,
 
-  secondary_initial: PALETTE["light"].iconPrimary,
-  secondary_pressed: PALETTE["light"].iconContrast,
-  secondary_disabled: PALETTE["light"].iconSecondary,
+    secondary_initial: theme.color.iconPrimary,
+    secondary_pressed: theme.color.iconContrast,
+    secondary_disabled: theme.color.iconSecondary,
 
-  tertiary_initial: PALETTE["light"].iconPrimary,
-  tertiary_pressed: PALETTE["light"].iconContrast,
-  tertiary_disabled: PALETTE["light"].iconSecondary,
+    tertiary_initial: theme.color.iconPrimary,
+    tertiary_pressed: theme.color.iconContrast,
+    tertiary_disabled: theme.color.iconSecondary,
+  };
+
+  const iconButtonStyles = StyleSheet.create({
+    base: {
+      justifyContent: "center",
+      alignItems: "center",
+    },
+  });
+
+  return {
+    iconButtonSize,
+    iconButtonBgState,
+    iconButtonIcon,
+    iconButtonStyles,
+  };
 };
-
-export const iconButtonStyles = StyleSheet.create({
-  base: {
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});

@@ -2,6 +2,7 @@ export type MainStackParamList = {
   MainFeed: undefined;
   Tabbar: undefined;
   PostDetails: { postId: string };
+  Profile: undefined;
 };
 
 export type FavoritesStackParamList = {

@@ -1,6 +1,7 @@
 import { createStackNavigator } from "@react-navigation/stack";
 import React from "react";
 
+import ProfileForm from "../../../../features/profile/ui/profile-form";
 import { PostDetails } from "../../../../pages/post-details/post-details";
 import Header from "../../../../widgets/header/ui/header";
 import { Tabbar } from "../../../ui/tabbar/ui/tabbar";
@@ -17,6 +18,14 @@ const MainStackScreen = () => {
         options={{
           headerShown: true,
           header: () => <Header variant={"secondary"} title={"123"} />,
+        }}
+      />
+      <Stack.Screen
+        name="Profile"
+        component={ProfileForm}
+        options={{
+          headerShown: true,
+          header: () => <Header variant={"secondary"} title={"Profile"} />,
         }}
       />
     </Stack.Navigator>

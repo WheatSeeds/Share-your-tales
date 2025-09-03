@@ -2,9 +2,10 @@ import React from "react";
 import { Text, View } from "react-native";
 
 import SvgHeart from "../../../../shared/assets/icons/components/heart";
+import { useTheme } from "../../../../shared/hooks/use-theme/use-theme";
 import { IconButton } from "../../../../shared/ui/buttons/icon-button/ui/icon-button";
 import { useLikePost } from "../hooks/use-like-post";
-import { styles } from "./styles/styles";
+import { getStyles } from "./styles/get-styles";
 
 type LikeButtonProps = {
   likesCount: number;
@@ -14,15 +15,17 @@ type LikeButtonProps = {
 
 const LikeButton = ({ likesCount, isLiked, postId }: LikeButtonProps) => {
   const { likeToggle } = useLikePost(postId, isLiked);
+  const { theme } = useTheme();
+  const { root, count } = getStyles({ theme });
   return (
-    <View style={styles.root}>
+    <View style={root}>
       <IconButton
         variant={"tertiary"}
         size={"extra_small"}
         icon={<SvgHeart />}
         onPress={() => likeToggle()}
       />
-      <Text style={styles.count}>{likesCount}</Text>
+      <Text style={count}>{likesCount}</Text>
     </View>
   );
 };

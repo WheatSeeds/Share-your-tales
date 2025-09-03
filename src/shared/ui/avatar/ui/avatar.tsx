@@ -2,7 +2,8 @@ import React from "react";
 import { Image, View } from "react-native";
 
 import SvgUser from "../../../assets/icons/components/user";
-import { styles } from "./styles/styles";
+import { useTheme } from "../../../hooks/use-theme/use-theme";
+import { getStyles } from "./styles/get-styles";
 
 type AvatarProps = {
   size: "large" | "medium" | "small";
@@ -16,14 +17,14 @@ const IconSize = {
 };
 
 const Avatar = ({ size, imageUrl }: AvatarProps) => {
+  const { theme } = useTheme();
+  const styles = getStyles({ theme });
+  const { root, image } = styles;
+  const sizeStyle = styles[size];
   return (
-    <View style={[styles.root, styles[size]]}>
+    <View style={[root, sizeStyle]}>
       {!imageUrl ? (
-        <Image
-          style={styles.image}
-          source={{ uri: imageUrl }}
-          resizeMode="cover"
-        />
+        <Image style={image} source={{ uri: imageUrl }} resizeMode="cover" />
       ) : (
         <SvgUser height={IconSize[size]} width={IconSize[size]} />
       )}

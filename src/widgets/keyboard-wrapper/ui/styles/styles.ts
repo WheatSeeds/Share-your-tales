@@ -1,15 +1,18 @@
 import { StyleSheet } from "react-native";
 
-import { PALETTE } from "../../../../shared/assets/styles/palette";
+import { Theme } from "../../../../shared/lib/theme/types/types";
 
-export const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
-  },
-  root: {
-    backgroundColor: PALETTE["light"].bgPrimary,
-  },
-  scroll: {
-    flexGrow: 1,
-  },
-});
+export const createStyles = (theme: Theme) => {
+  const styles = StyleSheet.create({
+    flex: {
+      flex: 1,
+    },
+    root: {
+      backgroundColor: theme.color.bgPrimary,
+    },
+    scroll: {
+      flexGrow: 1,
+    },
+  });
+  return { styles };
+};

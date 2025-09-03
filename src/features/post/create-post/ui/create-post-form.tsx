@@ -1,21 +1,24 @@
 import React from "react";
 import { View } from "react-native";
 
+import { useTheme } from "../../../../shared/hooks/use-theme/use-theme";
 import Button from "../../../../shared/ui/buttons/button/ui/button";
 import { InputImageField } from "../../../../shared/ui/inputs/image-input/ui/image-input-field";
 import { InputDefaultField } from "../../../../shared/ui/inputs/input-default/ui/input-default-field";
 import KeyboardWrapper from "../../../../widgets/keyboard-wrapper/ui/keyboard-wrapper";
 import { useCreatePostForm } from "../model/use-create-post-form";
 import { useCreatePostSubmit } from "../model/use-create-post-submit";
-import { styles } from "./styles/styles";
+import { getStyles } from "./styles/get-styles";
 
 const CreatePostForm = () => {
   const { control, handleSubmit, formState } = useCreatePostForm();
   const { onSubmit, loading } = useCreatePostSubmit();
+  const { theme } = useTheme();
+  const { root, fields } = getStyles({ theme });
   return (
     <KeyboardWrapper>
-      <View style={styles.root}>
-        <View style={styles.fields}>
+      <View style={root}>
+        <View style={fields}>
           <InputImageField name={"mediaUrl"} control={control} />
           <InputDefaultField
             name={"title"}
