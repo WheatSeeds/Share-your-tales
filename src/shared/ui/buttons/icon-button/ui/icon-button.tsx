@@ -2,13 +2,9 @@ import React, { ReactElement } from "react";
 import { Pressable, PressableProps } from "react-native";
 import { SvgProps } from "react-native-svg";
 
+import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import { getButtonState } from "../../utils/get-button-state";
-import {
-  iconButtonBgState,
-  iconButtonSize,
-  iconButtonState,
-  iconButtonStyles,
-} from "./styles/styles";
+import { ButtonStatus, getStyles } from "./styles/get-styles";
 
 type IconButtonProps = PressableProps & {
   size: "large" | "medium" | "small" | "extra_small";
@@ -17,34 +13,44 @@ type IconButtonProps = PressableProps & {
 };
 
 export const IconButton = ({
-  variant,
   size,
+  variant,
   icon,
   disabled = false,
   ...props
 }: IconButtonProps) => {
-  const buttonState = (pressed: boolean) =>
-    getButtonState({
-      variant,
-      isLoading: false,
-      isDisable: !!disabled,
-      pressed,
-    }) as keyof typeof iconButtonState;
-
+  const { theme } = useTheme();
   return (
     <Pressable
-      style={({ pressed }) => [
-        iconButtonBgState[buttonState(pressed)],
-        iconButtonSize[size],
-        iconButtonStyles.base,
-      ]}
+      style={({ pressed }) => {
+        const { container } = getStyles({
+          theme,
+          variant,
+          size,
+          status: getButtonState({
+            isLoading: false,
+            isDisable: !!disabled,
+            pressed,
+          }) as ButtonStatus,
+        });
+        return container;
+      }}
       {...props}
     >
-      {({ pressed }) =>
-        React.cloneElement(icon, {
-          fill: iconButtonState[buttonState(pressed)],
-        })
-      }
+      {({ pressed }) => {
+        const { iconColor } = getStyles({
+          theme,
+          variant,
+          size,
+          status: getButtonState({
+            isLoading: false,
+            isDisable: !!disabled,
+            pressed,
+          }) as ButtonStatus,
+        });
+
+        return React.cloneElement(icon, { fill: iconColor });
+      }}
     </Pressable>
   );
 };
