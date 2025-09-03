@@ -1,0 +1,7 @@
+mutation LikePost($id: String!) {
+    postLike(input: { id: $id }) {
+        id
+        isLiked
+        likesCount
+    }
+}

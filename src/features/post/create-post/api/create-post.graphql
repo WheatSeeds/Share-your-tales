@@ -1,0 +1,13 @@
+mutation CreatePost($input: CreatePostRequest!) {
+    postCreate(input: $input) {
+        id
+        title
+        description
+        mediaUrl
+        createdAt
+        author {
+            id
+            email
+        }
+    }
+}

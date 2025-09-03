@@ -1,0 +1,12 @@
+query GetPosts($type: PostFilterType!, $afterCursor: String, $limit: Int) {
+    posts(input: { type: $type, afterCursor: $afterCursor, limit: $limit }) {
+        data {
+            id
+        }
+        pageInfo {
+            afterCursor
+            count
+            perPage
+        }
+    }
+}
