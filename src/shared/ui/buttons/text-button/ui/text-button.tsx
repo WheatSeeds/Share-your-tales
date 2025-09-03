@@ -5,7 +5,7 @@ import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import { getButtonState } from "../../utils/get-button-state";
 import { ButtonStatus, getStyles } from "./styles/get-styles";
 
-type TextButtonProps = PressableProps & {
+type ButtonProps = PressableProps & {
   variant?: "primary" | "secondary";
   icon?: ReactNode;
   text?: string;
