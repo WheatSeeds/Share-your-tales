@@ -1,11 +1,13 @@
+import { DrawerNavigationProp } from "@react-navigation/drawer";
 import { useNavigation } from "@react-navigation/native";
 import React from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useGetMeQuery } from "../../../features/profile/api/get-me.generated";
 import SvgBackArrow from "../../../shared/assets/icons/components/back-arrow";
 import { useTheme } from "../../../shared/hooks/use-theme/use-theme";
+import { MainStackParamList } from "../../../shared/lib/routing/main-stack/types/types";
 import Avatar from "../../../shared/ui/avatar/ui/avatar";
 import { IconButton } from "../../../shared/ui/buttons/icon-button/ui/icon-button";
 import { getStyles } from "./styles/get-styles";
@@ -21,7 +23,8 @@ const Header = ({ title, variant }: HeaderProps) => {
   const { theme } = useTheme();
   const { root, primary, titlePrimary, titleSecondary, secondary, backButton } =
     getStyles({ theme });
-  const navigation = useNavigation();
+  type DrawerNav = DrawerNavigationProp<MainStackParamList>;
+  const navigation = useNavigation<DrawerNav>();
   return (
     <View
       style={[
@@ -36,7 +39,9 @@ const Header = ({ title, variant }: HeaderProps) => {
             {title ||
               `Hello ${data?.userMe.firstName || "..."} ${data?.userMe.lastName || ""}!`}
           </Text>
-          <Avatar size={"small"} imageUrl={data?.userMe.avatarUrl || ""} />
+          <Pressable onPress={() => navigation.openDrawer()}>
+            <Avatar size={"small"} imageUrl={data?.userMe.avatarUrl || ""} />
+          </Pressable>
         </>
       ) : (
         <>

@@ -1,4 +1,4 @@
-import { TextStyle, ViewStyle } from "react-native";
+import { StyleProp, TextStyle, ViewStyle } from "react-native";
 
 import { Theme } from "../../../../../lib/theme/types/types";
 import { createStyles } from "./styles";
@@ -11,6 +11,7 @@ type GetStylesProps = {
   status: ButtonStatus;
   hasIcon: boolean;
   theme: Theme;
+  style?: StyleProp<ViewStyle>;
 };
 
 export const getStyles = ({
@@ -18,10 +19,11 @@ export const getStyles = ({
   status,
   hasIcon,
   theme,
+  style,
 }: GetStylesProps) => {
   const { textButtonState, textButtonStyles } = createStyles(theme);
 
-  const container: ViewStyle[] = [textButtonStyles.base];
+  const container = [textButtonStyles.base, style];
 
   const textStyles: TextStyle[] = [
     textButtonStyles.text,

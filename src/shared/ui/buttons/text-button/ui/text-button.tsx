@@ -1,5 +1,11 @@
 import React, { ReactNode } from "react";
-import { Pressable, PressableProps, Text } from "react-native";
+import {
+  Pressable,
+  PressableProps,
+  StyleProp,
+  Text,
+  ViewStyle,
+} from "react-native";
 
 import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import { getButtonState } from "../../utils/get-button-state";
@@ -9,6 +15,7 @@ type TextButtonProps = PressableProps & {
   variant?: "primary" | "secondary";
   icon?: ReactNode;
   text?: string;
+  style?: StyleProp<ViewStyle>;
 };
 
 const TextButton = ({
@@ -16,6 +23,7 @@ const TextButton = ({
   icon,
   disabled = false,
   variant = "primary",
+  style,
   ...props
 }: TextButtonProps) => {
   const { theme } = useTheme();
@@ -26,6 +34,7 @@ const TextButton = ({
           theme,
           variant,
           hasIcon: !!icon,
+          style,
           status: getButtonState({
             isLoading: false,
             isDisable: !!disabled,

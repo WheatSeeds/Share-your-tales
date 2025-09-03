@@ -12,5 +12,10 @@ export const getStyles = ({ theme }: GetStylesProps) => {
   const { styles } = createStyles(theme);
   return {
     root: styles.root,
+    top: styles.top,
+    bottom: styles.bottom,
+    nav: styles.nav,
+    profile: styles.profile,
+    text: styles.text,
   };
 };
