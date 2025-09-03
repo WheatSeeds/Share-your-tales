@@ -10,7 +10,7 @@ import {
   iconButtonStyles,
 } from "./styles/styles";
 
-type IconButtonProps = {
+type IconButtonProps = PressableProps & {
   size: "large" | "medium" | "small" | "extra_small";
   variant: "primary" | "secondary" | "tertiary";
   icon?: ReactElement<SvgProps>;
@@ -23,43 +23,30 @@ export const IconButton = ({
   variant,
   size,
   icon,
-  isDisable = false,
-  onPress,
-  style,
+  disabled = false,
   ...props
 }: IconButtonProps) => {
+  const buttonState = (pressed: boolean) =>
+    getButtonState({
+      variant,
+      isLoading: false,
+      isDisable: !!disabled,
+      pressed,
+    }) as keyof typeof iconButtonState;
+
   return (
     <Pressable
       style={({ pressed }) => [
-        iconButtonBgState[
-          getButtonState({
-            variant,
-            isLoading: false,
-            isDisable,
-            isDelete: false,
-            pressed,
-          }) as keyof typeof iconButtonBgState
-        ],
+        iconButtonBgState[buttonState(pressed)],
         iconButtonSize[size],
         iconButtonStyles.base,
         style,
       ]}
-      disabled={isDisable}
-      onPress={onPress}
       {...props}
     >
       {({ pressed }) =>
-        icon &&
         React.cloneElement(icon, {
-          fill: iconButtonState[
-            getButtonState({
-              variant,
-              isLoading: false,
-              isDisable,
-              isDelete: false,
-              pressed,
-            }) as keyof typeof iconButtonState
-          ],
+          fill: iconButtonState[buttonState(pressed)],
         })
       }
     </Pressable>

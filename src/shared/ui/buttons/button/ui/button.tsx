@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, PressableProps, Text, View } from "react-native";
 
 import { getLoaderComponent } from "../../utils/get-button-loader";
 import { getButtonState } from "../../utils/get-button-state";
@@ -11,70 +11,55 @@ import {
   buttonText,
 } from "./styles/styles";
 
-type ButtonProps = {
+type ButtonProps = PressableProps & {
   size: "small" | "medium" | "large";
   variant: "primary" | "secondary";
-  isDelete?: boolean;
   text?: string;
   isLoading?: boolean;
-  isDisable?: boolean;
-  onPress?: () => void;
 };
 
 const Button = ({
   text,
   isLoading = false,
-  isDisable = false,
-  onPress,
+  disabled = false,
   size,
   variant,
-  isDelete = false,
+  ...props
 }: ButtonProps) => {
   const LoaderComponent = getLoaderComponent({ size, theme: "light" });
+
   return (
     <Pressable
-      onPress={onPress}
-      disabled={isDisable || isLoading}
-      style={({ pressed }) => [
-        buttonSize[size],
-        buttonStyles.base,
-        buttonState[
-          getButtonState({
-            variant,
-            isLoading,
-            isDisable,
-            isDelete,
-            pressed,
-          }) as keyof typeof buttonState
-        ],
-      ]}
+      style={({ pressed }) => {
+        const state = getButtonState({
+          variant,
+          isLoading,
+          isDisable: !!disabled,
+          pressed,
+        }) as keyof typeof buttonState;
+
+        return [buttonSize[size], buttonStyles.base, buttonState[state]];
+      }}
+      {...props}
     >
-      {({ pressed }) =>
-        isLoading ? (
+      {({ pressed }) => {
+        const textState = getButtonState({
+          variant: "text",
+          isLoading,
+          isDisable: !!disabled,
+          pressed,
+        }) as keyof typeof buttonText;
+
+        return isLoading ? (
           <Loader>
             <View>
               <LoaderComponent />
             </View>
           </Loader>
         ) : (
-          <Text
-            style={[
-              buttonText.text,
-              buttonText[
-                getButtonState({
-                  variant: "text",
-                  isLoading,
-                  isDisable,
-                  isDelete,
-                  pressed,
-                }) as keyof typeof buttonText
-              ],
-            ]}
-          >
-            {text}
-          </Text>
-        )
-      }
+          <Text style={[buttonText.text, buttonText[textState]]}>{text}</Text>
+        );
+      }}
     </Pressable>
   );
 };

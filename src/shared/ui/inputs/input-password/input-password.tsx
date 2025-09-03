@@ -7,15 +7,15 @@ import { SecureButton } from "./secure-button";
 
 export const InputPassword = forwardRef<TextInput, BaseInputProps>(
   ({ errorMessage, ...props }, ref) => {
-    const { isEnable, onToggle } = useToggle();
+    const { isEnabled, onToggle } = useToggle();
     return (
       <BaseInput
         {...props}
         ref={ref}
-        secureTextEntry={isEnable}
+        secureTextEntry={isEnabled}
         errorMessage={errorMessage}
         contentRight={
-          <SecureButton isSecured={isEnable} onPress={() => onToggle()} />
+          <SecureButton isSecured={isEnabled} onPress={() => onToggle()} />
         }
       />
     );
