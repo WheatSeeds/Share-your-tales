@@ -1,22 +1,21 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 export type UseToggleProps = {
-  isEnable: boolean;
+  isEnabled: boolean;
   onEnableToggle: () => void;
   onDisableToggle: () => void;
   onToggle: () => void;
 };
 
 export function useToggle(initialState = false): UseToggleProps {
-  const [isEnable, setIsEnable] = useState<boolean>(() => initialState);
+  const [isEnabled, setIsEnabled] = useState<boolean>(() => initialState);
 
-  const onToggle = useCallback(() => {
-    setIsEnable((state) => !state);
-  }, []);
-  const onDisableToggle = useCallback(() => setIsEnable(false), []);
-  const onEnableToggle = useCallback(() => setIsEnable(true), []);
+  const onToggle = () => setIsEnabled((state) => !state);
+  const onDisableToggle = () => setIsEnabled(false);
+  const onEnableToggle = () => setIsEnabled(true);
+
   return {
-    isEnable,
+    isEnabled,
     onToggle,
     onDisableToggle,
     onEnableToggle,
