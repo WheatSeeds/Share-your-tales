@@ -4,6 +4,7 @@ import React from "react";
 
 import { client } from "./src/app/apollo-provider";
 import { AppNavigator } from "./src/shared/lib/routing/app-navigator";
+import { ThemeProvider } from "./src/shared/lib/theme/theme-context";
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -18,7 +19,9 @@ export default function App() {
   });
   return (
     <ApolloProvider client={client}>
-      <AppNavigator />
+      <ThemeProvider>
+        <AppNavigator />
+      </ThemeProvider>
     </ApolloProvider>
   );
 }
