@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   type FieldValues,
   useController,
@@ -17,7 +17,7 @@ export function InputImageField<T extends FieldValues>({
   ...props
 }: InputImageFieldProps<T>) {
   const {
-    field: { onChange, value },
+    field: { onChange },
   } = useController<T>({
     name,
     control,
@@ -25,18 +25,9 @@ export function InputImageField<T extends FieldValues>({
     defaultValue,
   });
 
-  const [imageUri, setImageUri] = useState(value || "");
-
   const handlePhotoSelected = (uri: string) => {
-    setImageUri(uri);
     onChange(uri);
   };
 
-  return (
-    <InputImage
-      {...props}
-      imageUri={imageUri}
-      onPhotoSelected={handlePhotoSelected}
-    />
-  );
+  return <InputImage {...props} onPhotoSelected={handlePhotoSelected} />;
 }
