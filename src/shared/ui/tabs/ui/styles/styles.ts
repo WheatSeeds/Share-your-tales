@@ -28,7 +28,7 @@ export const createStyles = (theme: Theme) => {
       color: theme.color.textContrast,
     },
     tabActive: {
-      backgroundColor: theme.color.controlPrimaryInitial,
+      backgroundColor: theme.color.controlPrimaryPressed,
     },
   });
   return { styles };
