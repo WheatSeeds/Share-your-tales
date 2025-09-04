@@ -38,7 +38,7 @@ const ProfileForm = () => {
         </Header>
       ),
     });
-  }, [navigation, handleSubmit, onSubmit, dirtyFields]);
+  }, [navigation, handleSubmit, onSubmit, dirtyFields, submitBtn]);
   return (
     <KeyboardWrapper>
       <View style={root}>

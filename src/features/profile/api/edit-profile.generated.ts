@@ -1,42 +1,64 @@
-import * as Types from '../../../shared/api/types';
+import { gql } from "@apollo/client";
+import * as Apollo from "@apollo/client";
 
-import { gql } from '@apollo/client';
-import * as Apollo from '@apollo/client';
+import * as Types from "../../../shared/api/types";
 const defaultOptions = {} as const;
 export type EditProfileMutationVariables = Types.Exact<{
   input: Types.EditProfileRequest;
 }>;
 
-
-export type EditProfileMutation = { __typename?: 'Mutation', userEditProfile: { __typename?: 'EditProfileResponse', user?: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, avatarUrl?: string | null, gender?: string | null, birthDate?: string | null, country?: string | null, phone?: string | null } | null, problem?: { __typename?: 'EmailAlreadyUsedProblem', message: string } | { __typename?: 'PhoneAlreadyUsedProblem', message: string } | null } };
-
+export type EditProfileMutation = {
+  __typename?: "Mutation";
+  userEditProfile: {
+    __typename?: "EditProfileResponse";
+    user?: {
+      __typename?: "UserModel";
+      id: string;
+      email: string;
+      firstName?: string | null;
+      lastName?: string | null;
+      avatarUrl?: string | null;
+      gender?: string | null;
+      birthDate?: string | null;
+      country?: string | null;
+      phone?: string | null;
+    } | null;
+    problem?:
+      | { __typename?: "EmailAlreadyUsedProblem"; message: string }
+      | { __typename?: "PhoneAlreadyUsedProblem"; message: string }
+      | null;
+  };
+};
 
 export const EditProfileDocument = gql`
-    mutation EditProfile($input: EditProfileRequest!) {
-  userEditProfile(input: $input) {
-    user {
-      id
-      email
-      firstName
-      lastName
-      avatarUrl
-      gender
-      birthDate
-      country
-      phone
-    }
-    problem {
-      ... on EmailAlreadyUsedProblem {
-        message
+  mutation EditProfile($input: EditProfileRequest!) {
+    userEditProfile(input: $input) {
+      user {
+        id
+        email
+        firstName
+        lastName
+        avatarUrl
+        gender
+        birthDate
+        country
+        phone
       }
-      ... on PhoneAlreadyUsedProblem {
-        message
+      problem {
+        ... on EmailAlreadyUsedProblem {
+          message
+        }
+        ... on PhoneAlreadyUsedProblem {
+          message
+        }
       }
     }
   }
-}
-    `;
-export type EditProfileMutationFn = Apollo.MutationFunction<EditProfileMutation, EditProfileMutationVariables>;
+`;
+export type EditProfileMutationFn = Apollo.MutationFunction<
+  EditProfileMutation,
+  EditProfileMutationVariables
+>;
 
 /**
  * __useEditProfileMutation__
@@ -55,10 +77,24 @@ export type EditProfileMutationFn = Apollo.MutationFunction<EditProfileMutation,
  *   },
  * });
  */
-export function useEditProfileMutation(baseOptions?: Apollo.MutationHookOptions<EditProfileMutation, EditProfileMutationVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<EditProfileMutation, EditProfileMutationVariables>(EditProfileDocument, options);
-      }
-export type EditProfileMutationHookResult = ReturnType<typeof useEditProfileMutation>;
-export type EditProfileMutationResult = Apollo.MutationResult<EditProfileMutation>;
-export type EditProfileMutationOptions = Apollo.BaseMutationOptions<EditProfileMutation, EditProfileMutationVariables>;
+export function useEditProfileMutation(
+  baseOptions?: Apollo.MutationHookOptions<
+    EditProfileMutation,
+    EditProfileMutationVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useMutation<EditProfileMutation, EditProfileMutationVariables>(
+    EditProfileDocument,
+    options,
+  );
+}
+export type EditProfileMutationHookResult = ReturnType<
+  typeof useEditProfileMutation
+>;
+export type EditProfileMutationResult =
+  Apollo.MutationResult<EditProfileMutation>;
+export type EditProfileMutationOptions = Apollo.BaseMutationOptions<
+  EditProfileMutation,
+  EditProfileMutationVariables
+>;

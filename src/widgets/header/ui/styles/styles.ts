@@ -29,6 +29,7 @@ export const createStyles = (theme: Theme) => {
     titlePrimary: {
       ...TYPOGRAPHY.Title2_Semibold_32,
       color: theme.color.textPrimary,
+      maxWidth: 300,
     },
     titleSecondary: {
       ...TYPOGRAPHY.Headline1_Semibold_18,

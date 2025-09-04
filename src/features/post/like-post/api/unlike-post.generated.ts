@@ -1,26 +1,35 @@
-import * as Types from '../../../../shared/api/types';
+import { gql } from "@apollo/client";
+import * as Apollo from "@apollo/client";
 
-import { gql } from '@apollo/client';
-import * as Apollo from '@apollo/client';
+import * as Types from "../../../../shared/api/types";
 const defaultOptions = {} as const;
 export type UnlikePostMutationVariables = Types.Exact<{
-  id: Types.Scalars['String']['input'];
+  id: Types.Scalars["String"]["input"];
 }>;
 
-
-export type UnlikePostMutation = { __typename?: 'Mutation', postUnlike: { __typename?: 'PostModel', id: string, isLiked: boolean, likesCount: number } };
-
+export type UnlikePostMutation = {
+  __typename?: "Mutation";
+  postUnlike: {
+    __typename?: "PostModel";
+    id: string;
+    isLiked: boolean;
+    likesCount: number;
+  };
+};
 
 export const UnlikePostDocument = gql`
-    mutation UnlikePost($id: String!) {
-  postUnlike(input: {id: $id}) {
-    id
-    isLiked
-    likesCount
+  mutation UnlikePost($id: String!) {
+    postUnlike(input: { id: $id }) {
+      id
+      isLiked
+      likesCount
+    }
   }
-}
-    `;
-export type UnlikePostMutationFn = Apollo.MutationFunction<UnlikePostMutation, UnlikePostMutationVariables>;
+`;
+export type UnlikePostMutationFn = Apollo.MutationFunction<
+  UnlikePostMutation,
+  UnlikePostMutationVariables
+>;
 
 /**
  * __useUnlikePostMutation__
@@ -39,10 +48,24 @@ export type UnlikePostMutationFn = Apollo.MutationFunction<UnlikePostMutation, U
  *   },
  * });
  */
-export function useUnlikePostMutation(baseOptions?: Apollo.MutationHookOptions<UnlikePostMutation, UnlikePostMutationVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UnlikePostMutation, UnlikePostMutationVariables>(UnlikePostDocument, options);
-      }
-export type UnlikePostMutationHookResult = ReturnType<typeof useUnlikePostMutation>;
-export type UnlikePostMutationResult = Apollo.MutationResult<UnlikePostMutation>;
-export type UnlikePostMutationOptions = Apollo.BaseMutationOptions<UnlikePostMutation, UnlikePostMutationVariables>;
+export function useUnlikePostMutation(
+  baseOptions?: Apollo.MutationHookOptions<
+    UnlikePostMutation,
+    UnlikePostMutationVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useMutation<UnlikePostMutation, UnlikePostMutationVariables>(
+    UnlikePostDocument,
+    options,
+  );
+}
+export type UnlikePostMutationHookResult = ReturnType<
+  typeof useUnlikePostMutation
+>;
+export type UnlikePostMutationResult =
+  Apollo.MutationResult<UnlikePostMutation>;
+export type UnlikePostMutationOptions = Apollo.BaseMutationOptions<
+  UnlikePostMutation,
+  UnlikePostMutationVariables
+>;

@@ -1,6 +1,6 @@
 import * as React from "react";
-import { Svg, Path, G, Rect, Defs, ClipPath } from "react-native-svg";
 import type { SvgProps } from "react-native-svg";
+import { ClipPath, Defs, G, Path, Rect, Svg } from "react-native-svg";
 const SvgBookmark = (props: SvgProps) => (
   <Svg width={24} height={24} {...props}>
     <G clipPath="url(#clip0_81_3724)">

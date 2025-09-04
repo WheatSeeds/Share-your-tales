@@ -1,26 +1,35 @@
-import * as Types from '../../../../shared/api/types';
+import { gql } from "@apollo/client";
+import * as Apollo from "@apollo/client";
 
-import { gql } from '@apollo/client';
-import * as Apollo from '@apollo/client';
+import * as Types from "../../../../shared/api/types";
 const defaultOptions = {} as const;
 export type LikePostMutationVariables = Types.Exact<{
-  id: Types.Scalars['String']['input'];
+  id: Types.Scalars["String"]["input"];
 }>;
 
-
-export type LikePostMutation = { __typename?: 'Mutation', postLike: { __typename?: 'PostModel', id: string, isLiked: boolean, likesCount: number } };
-
+export type LikePostMutation = {
+  __typename?: "Mutation";
+  postLike: {
+    __typename?: "PostModel";
+    id: string;
+    isLiked: boolean;
+    likesCount: number;
+  };
+};
 
 export const LikePostDocument = gql`
-    mutation LikePost($id: String!) {
-  postLike(input: {id: $id}) {
-    id
-    isLiked
-    likesCount
+  mutation LikePost($id: String!) {
+    postLike(input: { id: $id }) {
+      id
+      isLiked
+      likesCount
+    }
   }
-}
-    `;
-export type LikePostMutationFn = Apollo.MutationFunction<LikePostMutation, LikePostMutationVariables>;
+`;
+export type LikePostMutationFn = Apollo.MutationFunction<
+  LikePostMutation,
+  LikePostMutationVariables
+>;
 
 /**
  * __useLikePostMutation__
@@ -39,10 +48,21 @@ export type LikePostMutationFn = Apollo.MutationFunction<LikePostMutation, LikeP
  *   },
  * });
  */
-export function useLikePostMutation(baseOptions?: Apollo.MutationHookOptions<LikePostMutation, LikePostMutationVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<LikePostMutation, LikePostMutationVariables>(LikePostDocument, options);
-      }
+export function useLikePostMutation(
+  baseOptions?: Apollo.MutationHookOptions<
+    LikePostMutation,
+    LikePostMutationVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useMutation<LikePostMutation, LikePostMutationVariables>(
+    LikePostDocument,
+    options,
+  );
+}
 export type LikePostMutationHookResult = ReturnType<typeof useLikePostMutation>;
 export type LikePostMutationResult = Apollo.MutationResult<LikePostMutation>;
-export type LikePostMutationOptions = Apollo.BaseMutationOptions<LikePostMutation, LikePostMutationVariables>;
+export type LikePostMutationOptions = Apollo.BaseMutationOptions<
+  LikePostMutation,
+  LikePostMutationVariables
+>;

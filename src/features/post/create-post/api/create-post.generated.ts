@@ -1,32 +1,44 @@
-import * as Types from '../../../../shared/api/types';
+import { gql } from "@apollo/client";
+import * as Apollo from "@apollo/client";
 
-import { gql } from '@apollo/client';
-import * as Apollo from '@apollo/client';
+import * as Types from "../../../../shared/api/types";
 const defaultOptions = {} as const;
 export type CreatePostMutationVariables = Types.Exact<{
   input: Types.CreatePostRequest;
 }>;
 
-
-export type CreatePostMutation = { __typename?: 'Mutation', postCreate: { __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, createdAt: string, author: { __typename?: 'UserModel', id: string, email: string } } };
-
+export type CreatePostMutation = {
+  __typename?: "Mutation";
+  postCreate: {
+    __typename?: "PostModel";
+    id: string;
+    title: string;
+    description: string;
+    mediaUrl: string;
+    createdAt: string;
+    author: { __typename?: "UserModel"; id: string; email: string };
+  };
+};
 
 export const CreatePostDocument = gql`
-    mutation CreatePost($input: CreatePostRequest!) {
-  postCreate(input: $input) {
-    id
-    title
-    description
-    mediaUrl
-    createdAt
-    author {
+  mutation CreatePost($input: CreatePostRequest!) {
+    postCreate(input: $input) {
       id
-      email
+      title
+      description
+      mediaUrl
+      createdAt
+      author {
+        id
+        email
+      }
     }
   }
-}
-    `;
-export type CreatePostMutationFn = Apollo.MutationFunction<CreatePostMutation, CreatePostMutationVariables>;
+`;
+export type CreatePostMutationFn = Apollo.MutationFunction<
+  CreatePostMutation,
+  CreatePostMutationVariables
+>;
 
 /**
  * __useCreatePostMutation__
@@ -45,10 +57,24 @@ export type CreatePostMutationFn = Apollo.MutationFunction<CreatePostMutation, C
  *   },
  * });
  */
-export function useCreatePostMutation(baseOptions?: Apollo.MutationHookOptions<CreatePostMutation, CreatePostMutationVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreatePostMutation, CreatePostMutationVariables>(CreatePostDocument, options);
-      }
-export type CreatePostMutationHookResult = ReturnType<typeof useCreatePostMutation>;
-export type CreatePostMutationResult = Apollo.MutationResult<CreatePostMutation>;
-export type CreatePostMutationOptions = Apollo.BaseMutationOptions<CreatePostMutation, CreatePostMutationVariables>;
+export function useCreatePostMutation(
+  baseOptions?: Apollo.MutationHookOptions<
+    CreatePostMutation,
+    CreatePostMutationVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useMutation<CreatePostMutation, CreatePostMutationVariables>(
+    CreatePostDocument,
+    options,
+  );
+}
+export type CreatePostMutationHookResult = ReturnType<
+  typeof useCreatePostMutation
+>;
+export type CreatePostMutationResult =
+  Apollo.MutationResult<CreatePostMutation>;
+export type CreatePostMutationOptions = Apollo.BaseMutationOptions<
+  CreatePostMutation,
+  CreatePostMutationVariables
+>;

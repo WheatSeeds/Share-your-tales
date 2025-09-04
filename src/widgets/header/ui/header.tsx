@@ -36,7 +36,7 @@ const Header = ({ title, variant, children }: HeaderProps) => {
     >
       {variant === "primary" ? (
         <>
-          <Text style={titlePrimary}>
+          <Text style={titlePrimary} numberOfLines={1} ellipsizeMode="tail">
             {title ||
               `Hello ${data?.userMe.firstName || "..."} ${data?.userMe.lastName || ""}!`}
           </Text>

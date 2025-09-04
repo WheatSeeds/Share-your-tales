@@ -1,36 +1,54 @@
-import * as Types from '../../../shared/api/types';
+import { gql } from "@apollo/client";
+import * as Apollo from "@apollo/client";
 
-import { gql } from '@apollo/client';
-import * as Apollo from '@apollo/client';
+import * as Types from "../../../shared/api/types";
 const defaultOptions = {} as const;
 export type GetPostQueryVariables = Types.Exact<{
-  id: Types.Scalars['String']['input'];
+  id: Types.Scalars["String"]["input"];
 }>;
 
-
-export type GetPostQuery = { __typename?: 'Query', post: { __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, likesCount: number, isLiked: boolean, createdAt: string, updatedAt: string, author: { __typename?: 'UserModel', id: string, firstName?: string | null, lastName?: string | null, avatarUrl?: string | null } } };
-
+export type GetPostQuery = {
+  __typename?: "Query";
+  post: {
+    __typename?: "PostModel";
+    id: string;
+    title: string;
+    description: string;
+    mediaUrl: string;
+    likesCount: number;
+    isLiked: boolean;
+    createdAt: string;
+    updatedAt: string;
+    author: {
+      __typename?: "UserModel";
+      id: string;
+      firstName?: string | null;
+      lastName?: string | null;
+      avatarUrl?: string | null;
+    };
+  };
+};
 
 export const GetPostDocument = gql`
-    query GetPost($id: String!) {
-  post(input: {id: $id}) {
-    id
-    title
-    description
-    mediaUrl
-    likesCount
-    isLiked
-    createdAt
-    updatedAt
-    author {
+  query GetPost($id: String!) {
+    post(input: { id: $id }) {
       id
-      firstName
-      lastName
-      avatarUrl
+      title
+      description
+      mediaUrl
+      likesCount
+      isLiked
+      createdAt
+      updatedAt
+      author {
+        id
+        firstName
+        lastName
+        avatarUrl
+      }
     }
   }
-}
-    `;
+`;
 
 /**
  * __useGetPostQuery__
@@ -48,19 +66,48 @@ export const GetPostDocument = gql`
  *   },
  * });
  */
-export function useGetPostQuery(baseOptions: Apollo.QueryHookOptions<GetPostQuery, GetPostQueryVariables> & ({ variables: GetPostQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<GetPostQuery, GetPostQueryVariables>(GetPostDocument, options);
-      }
-export function useGetPostLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetPostQuery, GetPostQueryVariables>) {
-          const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<GetPostQuery, GetPostQueryVariables>(GetPostDocument, options);
-        }
-export function useGetPostSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetPostQuery, GetPostQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<GetPostQuery, GetPostQueryVariables>(GetPostDocument, options);
-        }
+export function useGetPostQuery(
+  baseOptions: Apollo.QueryHookOptions<GetPostQuery, GetPostQueryVariables> &
+    ({ variables: GetPostQueryVariables; skip?: boolean } | { skip: boolean }),
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useQuery<GetPostQuery, GetPostQueryVariables>(
+    GetPostDocument,
+    options,
+  );
+}
+export function useGetPostLazyQuery(
+  baseOptions?: Apollo.LazyQueryHookOptions<
+    GetPostQuery,
+    GetPostQueryVariables
+  >,
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useLazyQuery<GetPostQuery, GetPostQueryVariables>(
+    GetPostDocument,
+    options,
+  );
+}
+export function useGetPostSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<GetPostQuery, GetPostQueryVariables>,
+) {
+  const options =
+    baseOptions === Apollo.skipToken
+      ? baseOptions
+      : { ...defaultOptions, ...baseOptions };
+  return Apollo.useSuspenseQuery<GetPostQuery, GetPostQueryVariables>(
+    GetPostDocument,
+    options,
+  );
+}
 export type GetPostQueryHookResult = ReturnType<typeof useGetPostQuery>;
 export type GetPostLazyQueryHookResult = ReturnType<typeof useGetPostLazyQuery>;
-export type GetPostSuspenseQueryHookResult = ReturnType<typeof useGetPostSuspenseQuery>;
-export type GetPostQueryResult = Apollo.QueryResult<GetPostQuery, GetPostQueryVariables>;
+export type GetPostSuspenseQueryHookResult = ReturnType<
+  typeof useGetPostSuspenseQuery
+>;
+export type GetPostQueryResult = Apollo.QueryResult<
+  GetPostQuery,
+  GetPostQueryVariables
+>;

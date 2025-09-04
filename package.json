@@ -8,7 +8,9 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "svg:transform": "svgr --config-file ../share-your-tales/svgrrc.cjs --out-dir ../share-your-tales/src/shared/assets/icons/components ../share-your-tales/src/shared/assets/icons/svg/*.svg",
-    "generate": "graphql-codegen --config src/shared/api/codegen.ts"
+    "generate": "graphql-codegen --config src/shared/api/codegen.ts",
+    "lint": "eslint ./src",
+    "lint:fix": "eslint --fix ./src"
   },
   "dependencies": {
     "@apollo/client": "^3.13.8",
