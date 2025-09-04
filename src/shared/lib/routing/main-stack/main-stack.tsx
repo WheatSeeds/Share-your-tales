@@ -28,7 +28,12 @@ const MainStackScreen = () => {
     >
       <Drawer.Screen name="MainStack">
         {() => (
-          <Stack.Navigator screenOptions={{ headerShown: false, title: "" }}>
+          <Stack.Navigator
+            screenOptions={{
+              headerShown: false,
+              title: "",
+            }}
+          >
             <Stack.Screen name="Tabbar" component={Tabbar} />
             <Stack.Screen
               name="PostDetails"
