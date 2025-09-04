@@ -38,7 +38,7 @@ const CreatePostForm = () => {
           text={"Publish"}
           size={"large"}
           variant={"primary"}
-          isDisable={!formState.isValid}
+          disabled={!formState.isValid}
           onPress={handleSubmit(onSubmit)}
           isLoading={loading}
         />
