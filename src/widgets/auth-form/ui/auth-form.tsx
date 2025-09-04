@@ -78,9 +78,9 @@ const AuthForm = ({
           size={"large"}
           variant={"primary"}
           text={"Continue"}
-          isDisable={!isValid}
           onPress={onSubmit}
           isLoading={isLoading}
+          disabled={!isValid}
         />
       </View>
     </View>

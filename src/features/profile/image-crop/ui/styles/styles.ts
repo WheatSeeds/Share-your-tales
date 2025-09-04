@@ -13,7 +13,6 @@ export const createStyles = () => {
       right: 0,
       bottom: 0,
       zIndex: 2,
-      borderWidth: 1,
     },
   });
   return { styles };

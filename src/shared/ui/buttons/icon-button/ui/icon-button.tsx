@@ -1,5 +1,5 @@
 import React, { ReactElement } from "react";
-import { Pressable, PressableProps } from "react-native";
+import { Pressable, PressableProps, View } from "react-native";
 import { SvgProps } from "react-native-svg";
 
 import { useTheme } from "../../../../hooks/use-theme/use-theme";
@@ -21,24 +21,9 @@ export const IconButton = ({
 }: IconButtonProps) => {
   const { theme } = useTheme();
   return (
-    <Pressable
-      style={({ pressed }) => {
-        const { container } = getStyles({
-          theme,
-          variant,
-          size,
-          status: getButtonState({
-            isLoading: false,
-            isDisable: !!disabled,
-            pressed,
-          }) as ButtonStatus,
-        });
-        return container;
-      }}
-      {...props}
-    >
+    <Pressable {...props} disabled={disabled}>
       {({ pressed }) => {
-        const { iconColor } = getStyles({
+        const { container, iconColor } = getStyles({
           theme,
           variant,
           size,
@@ -49,7 +34,11 @@ export const IconButton = ({
           }) as ButtonStatus,
         });
 
-        return React.cloneElement(icon, { fill: iconColor });
+        return (
+          <View style={container}>
+            {React.cloneElement(icon, { fill: iconColor })}
+          </View>
+        );
       }}
     </Pressable>
   );

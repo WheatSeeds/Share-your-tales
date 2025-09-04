@@ -51,8 +51,8 @@ export const createStyles = (theme: Theme) => {
     secondary_pressed: theme.color.iconContrast,
     secondary_disabled: theme.color.iconSecondary,
 
-    tertiary_initial: theme.color.iconPrimary,
-    tertiary_pressed: theme.color.iconContrast,
+    tertiary_initial: theme.color.textPrimary,
+    tertiary_pressed: theme.color.textSecondary,
     tertiary_disabled: theme.color.iconSecondary,
   };
 
