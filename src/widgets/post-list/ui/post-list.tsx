@@ -35,7 +35,7 @@ const PostsList = ({
         )
       }
       onEndReached={onEndReached}
-      onEndReachedThreshold={0.5}
+      onEndReachedThreshold={0.1}
       contentContainerStyle={style}
       ListEmptyComponent={emptyComponent}
     />
