@@ -1,5 +1,3 @@
-import { ViewStyle } from "react-native";
-
 import { Theme } from "../../../../../lib/theme/types/types";
 import { createStyles } from "./styles";
 
@@ -22,7 +20,7 @@ export const getStyles = ({ variant, size, status, theme }: GetStylesProps) => {
     iconButtonStyles,
   } = createStyles(theme);
 
-  const container: ViewStyle[] = [
+  const container = [
     iconButtonBgState[`${variant}_${status}`],
     iconButtonSize[size],
     iconButtonStyles.base,

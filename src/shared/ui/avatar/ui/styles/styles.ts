@@ -8,8 +8,13 @@ export const createStyles = (theme: Theme) => {
       backgroundColor: theme.color.bgTertiary,
       justifyContent: "center",
       alignItems: "center",
+      overflow: "hidden",
     },
-    image: { width: "100%", height: "100%", resizeMode: "cover" },
+    image: {
+      width: "100%",
+      height: "100%",
+      resizeMode: "cover",
+    },
     large: {
       width: 160,
       height: 160,

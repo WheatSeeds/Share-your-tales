@@ -1,3 +1,5 @@
+import { DrawerNavigationProp } from "@react-navigation/drawer";
+import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import { Text, View } from "react-native";
 
@@ -8,6 +10,7 @@ import SvgSun from "../../../shared/assets/icons/components/sun";
 import SvgUser from "../../../shared/assets/icons/components/user";
 import { useTheme } from "../../../shared/hooks/use-theme/use-theme";
 import { useAuth } from "../../../shared/lib/auth/auth-context";
+import { MainStackParamList } from "../../../shared/lib/routing/main-stack/types/types";
 import Avatar from "../../../shared/ui/avatar/ui/avatar";
 import TextButton from "../../../shared/ui/buttons/text-button/ui/text-button";
 import { getStyles } from "./styles/get-styles";
@@ -17,6 +20,7 @@ const Menu = () => {
   const { data } = useGetMeQuery();
   const { theme, toggleTheme } = useTheme();
   const { root, top, bottom, nav, profile, text } = getStyles({ theme });
+  const navigation = useNavigation<DrawerNavigationProp<MainStackParamList>>();
   return (
     <View style={root}>
       <View style={top}>
@@ -32,6 +36,7 @@ const Menu = () => {
           <TextButton
             text={"Profile"}
             icon={<SvgUser fill={theme.color.controlTextButtonInitial} />}
+            onPress={() => navigation.navigate("Profile")}
           />
           <TextButton
             text={"Exit"}

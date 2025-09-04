@@ -1,6 +1,6 @@
 import { DrawerNavigationProp } from "@react-navigation/drawer";
 import { useNavigation } from "@react-navigation/native";
-import React from "react";
+import React, { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -15,9 +15,10 @@ import { getStyles } from "./styles/get-styles";
 type HeaderProps = {
   title?: string;
   variant: "primary" | "secondary";
+  children?: ReactNode;
 };
 
-const Header = ({ title, variant }: HeaderProps) => {
+const Header = ({ title, variant, children }: HeaderProps) => {
   const insets = useSafeAreaInsets();
   const { data } = useGetMeQuery();
   const { theme } = useTheme();
@@ -53,6 +54,7 @@ const Header = ({ title, variant }: HeaderProps) => {
             style={backButton}
           />
           <Text style={titleSecondary}>{title}</Text>
+          {children}
         </>
       )}
     </View>
