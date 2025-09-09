@@ -23,7 +23,7 @@ export const MainStackScreen = () => {
         name="MainFeed"
         component={MainFeed}
         options={{
-          header: () => <Header variant={"primary"} />,
+          header: () => <Header variant="primary" />,
         }}
       />
     </MainStack.Navigator>

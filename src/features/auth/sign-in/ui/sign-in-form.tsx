@@ -9,7 +9,7 @@ const SignInForm = () => {
   const { onSubmit, isLoading } = useSignInSubmit(setError);
   return (
     <AuthForm
-      title={"Log in"}
+      title="Log in"
       onSubmit={handleSubmit(onSubmit)}
       isValid={formState.isValid}
     >

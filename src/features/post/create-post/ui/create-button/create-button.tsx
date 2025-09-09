@@ -13,8 +13,8 @@ const CreateButton = () => {
   const navigation = useNavigation<NavigationProp>();
   return (
     <IconButton
-      size={"large"}
-      variant={"primary"}
+      size="large"
+      variant="primary"
       icon={<SvgPlus />}
       style={styles.root}
       onPress={() => navigation.navigate("CreatePost")}

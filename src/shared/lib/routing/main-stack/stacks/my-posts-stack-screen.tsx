@@ -18,7 +18,7 @@ export const MyPostsStackScreen = () => {
         name="MyPostsFeed"
         component={MyPostsFeed}
         options={{
-          header: () => <Header variant={"primary"} title={"My posts"} />,
+          header: () => <Header variant="primary" title="My posts" />,
         }}
       />
       <MyPostsStack.Screen name="CreatePost" component={CreatePostForm} />

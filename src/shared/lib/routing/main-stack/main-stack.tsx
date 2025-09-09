@@ -40,7 +40,7 @@ const MainStackScreen = () => {
               component={PostDetails}
               options={{
                 headerShown: true,
-                header: () => <Header variant={"secondary"} title={"123"} />,
+                header: () => <Header variant="secondary" title="123" />,
               }}
             />
             <Stack.Screen
@@ -48,9 +48,7 @@ const MainStackScreen = () => {
               component={ProfileForm}
               options={{
                 headerShown: true,
-                header: () => (
-                  <Header variant={"secondary"} title={"Profile"} />
-                ),
+                header: () => <Header variant="secondary" title="Profile" />,
               }}
             />
           </Stack.Navigator>

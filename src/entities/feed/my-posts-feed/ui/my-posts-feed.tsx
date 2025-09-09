@@ -29,7 +29,7 @@ const MyPostsFeed = () => {
       <PostList
         data={posts}
         emptyComponent={
-          <EmptyComponent text={"You haven't posted any posts yet"} />
+          <EmptyComponent text="You haven't posted any posts yet" />
         }
         isSwipe={true}
         onEndReached={onEndReached}

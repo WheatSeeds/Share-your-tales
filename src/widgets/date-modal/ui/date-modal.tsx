@@ -28,15 +28,15 @@ const DateModal = ({ onCancel, onConfirm }: DateModalProps) => {
       />
       <View style={nav}>
         <Button
-          size={"medium"}
-          variant={"secondary"}
-          text={"Confirm"}
+          size="medium"
+          variant="secondary"
+          text="Confirm"
           onPress={() => onConfirm(selectedDate)}
         />
         <Button
-          size={"medium"}
-          variant={"secondary"}
-          text={"Cancel"}
+          size="medium"
+          variant="secondary"
+          text="Cancel"
           onPress={onCancel}
         />
       </View>

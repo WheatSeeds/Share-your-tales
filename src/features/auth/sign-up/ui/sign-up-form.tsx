@@ -10,7 +10,7 @@ const SignUpForm = () => {
   const { onSubmit, isLoading } = useSignUpSubmit(setError);
   return (
     <AuthForm
-      title={"Join us"}
+      title="Join us"
       onSubmit={handleSubmit(onSubmit)}
       isLoading={isLoading}
       isValid={formState.isValid}

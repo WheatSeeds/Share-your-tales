@@ -25,21 +25,21 @@ const Menu = () => {
     <View style={root}>
       <View style={top}>
         <View style={profile}>
-          <Avatar size={"medium"} imageUrl={data?.userMe.avatarUrl || ""} />
+          <Avatar size="medium" imageUrl={data?.userMe.avatarUrl || ""} />
           <Text style={text}>
-            {data?.userMe.firstName || "Name"}{" "}
+            {data?.userMe.firstName || "Name"}" "
             {data?.userMe.lastName || "Last Name"}
           </Text>
         </View>
 
         <View style={nav}>
           <TextButton
-            text={"Profile"}
+            text="Profile"
             icon={<SvgUser fill={theme.color.controlTextButtonInitial} />}
             onPress={() => navigation.navigate("Profile")}
           />
           <TextButton
-            text={"Exit"}
+            text="Exit"
             onPress={logout}
             icon={<SvgExit fill={theme.color.controlTextButtonInitial} />}
           />

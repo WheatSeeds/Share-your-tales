@@ -15,7 +15,7 @@ const PostAuthor = ({ author }: PostAuthorProps) => {
   const { root, name } = getStyles({ theme });
   return (
     <View style={root}>
-      <Avatar size={"small"} imageUrl={author?.avatarUrl || ""} />
+      <Avatar size="small" imageUrl={author?.avatarUrl || ""} />
       <Text style={name}>
         {author?.firstName} {author?.lastName}
       </Text>

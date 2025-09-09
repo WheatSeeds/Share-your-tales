@@ -32,7 +32,7 @@ const ProfileForm = () => {
         <Header variant="secondary" title="Profile">
           <TextButton
             style={submitBtn}
-            text={"Done"}
+            text="Done"
             onPress={handleSubmit(onSubmit)}
           />
         </Header>
@@ -42,24 +42,24 @@ const ProfileForm = () => {
   return (
     <KeyboardWrapper>
       <View style={root}>
-        <ImageCropField size={"large"} name={"avatarUrl"} control={control} />
+        <ImageCropField size="large" name="avatarUrl" control={control} />
         <View style={fields}>
           <Text style={fieldsTitle}>Personal info</Text>
           <InputDefaultField
-            name={"firstName"}
+            name="firstName"
             label="First name"
             placeholder="Enter your first name"
             control={control}
           />
           <InputDefaultField
-            name={"lastName"}
+            name="lastName"
             label="Last name"
-            placeholder={"Enter your last name"}
+            placeholder="Enter your last name"
             control={control}
           />
           <Text style={fieldsTitle}>Gender</Text>
           <RadioField
-            name={"gender"}
+            name="gender"
             options={[
               { label: "Male", value: "MALE" },
               { label: "Female", value: "FEMALE" },
@@ -68,7 +68,7 @@ const ProfileForm = () => {
           />
           <Text style={fieldsTitle}>Date of birth</Text>
           <DatePickerInput
-            name={"birthDate"}
+            name="birthDate"
             label="B-day"
             placeholder="Enter B-day"
             control={control}
@@ -76,22 +76,22 @@ const ProfileForm = () => {
 
           <Text style={fieldsTitle}>Account info</Text>
           <InputDefaultField
-            name={"email"}
+            name="email"
             label="E-mail"
-            placeholder={"Enter your email"}
+            placeholder="Enter your email"
             control={control}
           />
           <InputDefaultField
-            name={"phone"}
+            name="phone"
             label="Phone"
-            placeholder={"Enter your phone"}
+            placeholder="Enter your phone"
             control={control}
             keyboardType="phone-pad"
           />
           <InputDefaultField
-            name={"country"}
+            name="country"
             label="Country"
-            placeholder={"Enter your country"}
+            placeholder="Enter your country"
             control={control}
           />
         </View>

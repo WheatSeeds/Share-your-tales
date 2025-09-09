@@ -11,8 +11,8 @@ type ShareButtonProps = {
 const ShareButton = ({ postId }: ShareButtonProps) => {
   return (
     <IconButton
-      variant={"tertiary"}
-      size={"extra_small"}
+      variant="tertiary"
+      size="extra_small"
       icon={<SvgShare />}
       onPress={() => onShare(postId)}
     />

@@ -17,7 +17,7 @@ export const FavoritesStackScreen = () => {
         name="FavoritesFeed"
         component={FavoritesFeed}
         options={{
-          header: () => <Header variant={"primary"} title={"Favorites"} />,
+          header: () => <Header variant="primary" title="Favorites" />,
         }}
       />
     </FavoritesStack.Navigator>

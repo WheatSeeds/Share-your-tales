@@ -10,5 +10,5 @@ type PostDetailsProps = {
 
 export const PostDetails = ({ route }: PostDetailsProps) => {
   const { postId } = route.params;
-  return <Post postId={postId} variant={"details"} />;
+  return <Post postId={postId} variant="details" />;
 };

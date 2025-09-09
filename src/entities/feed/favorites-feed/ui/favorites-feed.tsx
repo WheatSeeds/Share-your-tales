@@ -27,9 +27,7 @@ const FavoritesFeed = () => {
     <PostList
       data={posts}
       emptyComponent={
-        <EmptyComponent
-          text={"You haven't added anything\n to your favorites yet"}
-        />
+        <EmptyComponent text="You haven't added anything\n to your favorites yet" />
       }
       onEndReached={onEndReached}
     />

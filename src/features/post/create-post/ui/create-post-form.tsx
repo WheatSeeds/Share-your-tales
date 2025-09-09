@@ -19,25 +19,25 @@ const CreatePostForm = () => {
     <KeyboardWrapper>
       <View style={root}>
         <View style={fields}>
-          <InputImageField name={"mediaUrl"} control={control} />
+          <InputImageField name="mediaUrl" control={control} />
           <InputDefaultField
-            name={"title"}
-            label={"Title"}
+            name="title"
+            label="Title"
             control={control}
-            placeholder={"Enter title of post"}
+            placeholder="Enter title of post"
           />
           <InputDefaultField
-            name={"description"}
-            label={"Description"}
+            name="description"
+            label="Description"
             control={control}
-            placeholder={"Enter your post"}
+            placeholder="Enter your post"
             isMultiline={true}
           />
         </View>
         <Button
-          text={"Publish"}
-          size={"large"}
-          variant={"primary"}
+          text="Publish"
+          size="large"
+          variant="primary"
           disabled={!formState.isValid}
           onPress={handleSubmit(onSubmit)}
           isLoading={loading}

@@ -41,14 +41,14 @@ const Header = ({ title, variant, children }: HeaderProps) => {
               `Hello ${data?.userMe.firstName || "..."} ${data?.userMe.lastName || ""}!`}
           </Text>
           <Pressable onPress={() => navigation.openDrawer()}>
-            <Avatar size={"small"} imageUrl={data?.userMe.avatarUrl || ""} />
+            <Avatar size="small" imageUrl={data?.userMe.avatarUrl || ""} />
           </Pressable>
         </>
       ) : (
         <>
           <IconButton
-            size={"extra_small"}
-            variant={"tertiary"}
+            size="extra_small"
+            variant="tertiary"
             icon={<SvgBackArrow />}
             onPress={() => navigation.goBack()}
             style={backButton}
