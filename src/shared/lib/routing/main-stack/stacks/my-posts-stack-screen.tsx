@@ -4,6 +4,7 @@ import MyPostsFeed from "../../../../../entities/feed/my-posts-feed/ui/my-posts-
 import CreatePostForm from "../../../../../features/post/create-post/ui/create-post-form";
 import Header from "../../../../../widgets/header/ui/header";
 import { useTheme } from "../../../../hooks/use-theme/use-theme";
+import { AppRoutes } from "../../../../navigation/app-routes";
 import { MyPostsStackParamList } from "../types/types";
 import { getStyles } from "./styles/get-styles";
 
@@ -15,13 +16,16 @@ export const MyPostsStackScreen = () => {
   return (
     <MyPostsStack.Navigator screenOptions={{ cardStyle: { ...root } }}>
       <MyPostsStack.Screen
-        name="MyPostsFeed"
+        name={AppRoutes.MyPostsFeed}
         component={MyPostsFeed}
         options={{
           header: () => <Header variant="primary" title="My posts" />,
         }}
       />
-      <MyPostsStack.Screen name="CreatePost" component={CreatePostForm} />
+      <MyPostsStack.Screen
+        name={AppRoutes.CreatePost}
+        component={CreatePostForm}
+      />
     </MyPostsStack.Navigator>
   );
 };

@@ -6,6 +6,7 @@ import ProfileForm from "../../../../features/profile/ui/profile-form";
 import { PostDetails } from "../../../../pages/post-details/post-details";
 import Header from "../../../../widgets/header/ui/header";
 import Menu from "../../../../widgets/menu/ui/menu";
+import { AppRoutes } from "../../../navigation/app-routes";
 import { Tabbar } from "../../../ui/tabbar/ui/tabbar";
 import { MainStackParamList } from "./types/types";
 
@@ -26,7 +27,7 @@ const MainStackScreen = () => {
       }}
       drawerContent={() => <Menu />}
     >
-      <Drawer.Screen name="MainStack">
+      <Drawer.Screen name={AppRoutes.MainStack}>
         {() => (
           <Stack.Navigator
             screenOptions={{
@@ -34,9 +35,9 @@ const MainStackScreen = () => {
               title: "",
             }}
           >
-            <Stack.Screen name="Tabbar" component={Tabbar} />
+            <Stack.Screen name={AppRoutes.Tabbar} component={Tabbar} />
             <Stack.Screen
-              name="PostDetails"
+              name={AppRoutes.PostDetails}
               component={PostDetails}
               options={{
                 headerShown: true,
@@ -44,7 +45,7 @@ const MainStackScreen = () => {
               }}
             />
             <Stack.Screen
-              name="Profile"
+              name={AppRoutes.Profile}
               component={ProfileForm}
               options={{
                 headerShown: true,

@@ -6,6 +6,7 @@ import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "../../../shared/hooks/use-theme/use-theme";
+import { AppRoutes } from "../../../shared/navigation/app-routes";
 import Button from "../../../shared/ui/buttons/button/ui/button";
 import TextButton from "../../../shared/ui/buttons/text-button/ui/text-button";
 import KeyboardWrapper from "../../keyboard-wrapper/ui/keyboard-wrapper";
@@ -20,8 +21,8 @@ type FormProps = {
 };
 
 export type AuthStackParamList = {
-  "Sign-in": undefined;
-  "Sign-up": undefined;
+  [AppRoutes.SignIn]: undefined;
+  [AppRoutes.SignUp]: undefined;
 };
 
 const AuthForm = ({
@@ -52,7 +53,7 @@ const AuthForm = ({
     style: { marginBottom: insets.bottom },
   });
 
-  const isSignUp = route.name === "Sign-up";
+  const isSignUp = route.name === AppRoutes.SignUp;
   return (
     <View style={root}>
       <KeyboardWrapper>
@@ -69,7 +70,9 @@ const AuthForm = ({
           </Text>
           <TextButton
             onPress={() =>
-              navigation.navigate(isSignUp ? "Sign-in" : "Sign-up")
+              navigation.navigate(
+                isSignUp ? AppRoutes.SignIn : AppRoutes.SignUp,
+              )
             }
             text={isSignUp ? "Log in" : "Register"}
           />

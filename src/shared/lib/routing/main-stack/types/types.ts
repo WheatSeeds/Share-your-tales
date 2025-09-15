@@ -1,15 +1,17 @@
+import { AppRoutes } from "../../../../navigation/app-routes";
+
 export type MainStackParamList = {
-  MainFeed: undefined;
-  Tabbar: undefined;
-  PostDetails: { postId: string };
-  Profile: undefined;
+  [AppRoutes.MainFeed]: undefined;
+  [AppRoutes.Tabbar]: undefined;
+  [AppRoutes.PostDetails]: { postId: string };
+  [AppRoutes.Profile]: undefined;
 };
 
 export type FavoritesStackParamList = {
-  FavoritesFeed: undefined;
+  [AppRoutes.FavoritesFeed]: undefined;
 };
 
 export type MyPostsStackParamList = {
-  MyPostsFeed: undefined;
-  CreatePost: undefined;
+  [AppRoutes.MyPostsFeed]: undefined;
+  [AppRoutes.CreatePost]: undefined;
 };
