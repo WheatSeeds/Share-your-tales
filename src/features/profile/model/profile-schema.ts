@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { GenderType } from "../../../shared/api/types";
+import { REGEXP } from "../../../shared/constants/regexp";
 
 export const schema = z.object({
   email: z.string().email("Invalid email"),
@@ -18,7 +19,7 @@ export const schema = z.object({
     .string()
     .optional()
     .refine(
-      (value) => !value || /^\+7\d{10}$/.test(value),
+      (value) => !value || REGEXP.PHONE_RU.test(value),
       "Invalid phone number. Format: +7XXXXXXXXXX",
     ),
 });
