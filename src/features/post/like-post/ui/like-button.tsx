@@ -23,7 +23,7 @@ const LikeButton = ({ likesCount, isLiked, postId }: LikeButtonProps) => {
         variant="tertiary"
         size="extra_small"
         icon={<SvgHeart />}
-        onPress={() => likeToggle()}
+        onPress={likeToggle}
       />
       <Text style={count}>{likesCount}</Text>
     </View>

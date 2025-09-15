@@ -10,7 +10,7 @@ type AvatarProps = {
   imageUrl?: string;
 };
 
-const IconSize = {
+const ICON_SIZE = {
   large: 96,
   medium: 46,
   small: 23,
@@ -26,7 +26,7 @@ const Avatar = ({ size, imageUrl }: AvatarProps) => {
       {imageUrl ? (
         <Image style={image} source={{ uri: imageUrl }} resizeMode="cover" />
       ) : (
-        <SvgUser height={IconSize[size]} width={IconSize[size]} />
+        <SvgUser height={ICON_SIZE[size]} width={ICON_SIZE[size]} />
       )}
     </View>
   );
