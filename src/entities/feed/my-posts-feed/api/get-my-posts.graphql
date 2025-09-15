@@ -1,0 +1,12 @@
+query GetMyPosts($afterCursor: String, $limit: Int) {
+    myPosts(input: { afterCursor: $afterCursor, limit: $limit }) {
+        data {
+            id
+        }
+        pageInfo {
+            afterCursor
+            count
+            perPage
+        }
+    }
+}

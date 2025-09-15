@@ -1,0 +1,13 @@
+query GetMe {
+    userMe {
+        id
+        email
+        firstName
+        lastName
+        avatarUrl
+        gender
+        birthDate
+        country
+        phone
+    }
+}

@@ -2,17 +2,20 @@ import React from "react";
 import { Pressable, Text } from "react-native";
 
 import SvgTrash from "../../../../assets/icons/components/trash";
-import { styles } from "./styles/styles";
+import { useTheme } from "../../../../hooks/use-theme/use-theme";
+import { getStyles } from "./styles/get-styles";
 
 type DeleteButtonProps = {
   onPress: () => void;
 };
 
 const DeleteButton = ({ onPress }: DeleteButtonProps) => {
+  const { theme } = useTheme();
+  const { root, text } = getStyles({ theme });
   return (
-    <Pressable onPress={onPress} style={styles.root}>
+    <Pressable onPress={onPress} style={root}>
       <SvgTrash />
-      <Text style={styles.text}>Delete</Text>
+      <Text style={text}>Delete</Text>
     </Pressable>
   );
 };
