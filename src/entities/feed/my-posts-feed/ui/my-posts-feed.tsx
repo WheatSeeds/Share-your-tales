@@ -2,8 +2,8 @@ import React from "react";
 
 import CreateButton from "../../../../features/post/create-post/ui/create-button/create-button";
 import { useScroll } from "../../../../shared/hooks/use-scroll/use-scroll";
-import EmptyComponent from "../../../../widgets/post-list/empty-component/ui/empty-component";
-import PostList from "../../../../widgets/post-list/ui/post-list";
+import EmptyComponent from "../../../../shared/ui/post-list/empty-component/ui/empty-component";
+import PostList from "../../../../shared/ui/post-list/ui/post-list";
 import { useGetMyPostsQuery } from "../api/get-my-posts.generated";
 
 const MyPostsFeed = () => {

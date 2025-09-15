@@ -2,9 +2,9 @@ import { FlashList } from "@shopify/flash-list";
 import React, { ReactElement } from "react";
 import { ViewStyle } from "react-native";
 
-import Post from "../../../entities/post/ui/post";
-import { SwipeToDelete } from "../../../features/post/delete-post/swipe/ui/swipe-to-delete";
-import type { PostModel } from "../../../shared/api/types";
+import Post from "../../../../entities/post/ui/post";
+import { SwipeToDelete } from "../../../../features/post/delete-post/swipe/ui/swipe-to-delete";
+import { PostModel } from "../../../api/types";
 
 type PostsListProps = {
   data?: PostModel[];

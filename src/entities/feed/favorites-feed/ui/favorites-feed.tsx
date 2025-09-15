@@ -1,8 +1,8 @@
 import React from "react";
 
 import { useScroll } from "../../../../shared/hooks/use-scroll/use-scroll";
-import EmptyComponent from "../../../../widgets/post-list/empty-component/ui/empty-component";
-import PostList from "../../../../widgets/post-list/ui/post-list";
+import EmptyComponent from "../../../../shared/ui/post-list/empty-component/ui/empty-component";
+import PostList from "../../../../shared/ui/post-list/ui/post-list";
 import { useGetFavouritePostsQuery } from "../api/get-favorites-posts.generated";
 
 const FavoritesFeed = () => {

@@ -1,8 +1,8 @@
 import React from "react";
 import { Text, View } from "react-native";
 
-import SvgOps from "../../../../shared/assets/icons/components/ops";
-import { useTheme } from "../../../../shared/hooks/use-theme/use-theme";
+import SvgOps from "../../../../assets/icons/components/ops";
+import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import { getStyles } from "./styles/ui/get-styles";
 
 type EmptyComponentProps = {
