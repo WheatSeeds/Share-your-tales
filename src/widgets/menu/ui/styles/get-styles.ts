@@ -8,10 +8,10 @@ type GetStylesProps = {
   style?: ViewStyle;
 };
 
-export const getStyles = ({ theme }: GetStylesProps) => {
+export const getStyles = ({ theme, style }: GetStylesProps) => {
   const { styles } = createStyles(theme);
   return {
-    root: styles.root,
+    root: [styles.root, style],
     top: styles.top,
     bottom: styles.bottom,
     nav: styles.nav,

@@ -1,7 +1,6 @@
 import React from "react";
 import { Modal, TouchableWithoutFeedback, View } from "react-native";
 
-import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import {
   useToggle,
   UseToggleProps,
@@ -20,8 +19,7 @@ export const UIModal = ({
   defaultOpened = false,
 }: ModalProps) => {
   const toggle = useToggle(defaultOpened);
-  const { theme } = useTheme();
-  const { modalOverlay } = getStyles({ theme });
+  const { modalOverlay } = getStyles();
   return (
     <>
       {trigger?.(toggle)}
