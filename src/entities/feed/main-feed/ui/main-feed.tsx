@@ -1,11 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import { View } from "react-native";
 
 import { PostFilterType } from "../../../../shared/api/types";
-import { useScroll } from "../../../../shared/hooks/use-scroll/use-scroll";
 import PostList from "../../../../shared/ui/post-list/ui/post-list";
 import Tabs, { TabItem } from "../../../../shared/ui/tabs/ui/tabs";
-import { useGetPostsQuery } from "../api/get-posts.generated";
+import { usePosts } from "../model/hooks/use-posts";
 import { styles } from "./styles/styles";
 
 const MainFeed = () => {
@@ -13,26 +12,7 @@ const MainFeed = () => {
     { label: "Top", value: PostFilterType.Top },
     { label: "New", value: PostFilterType.New },
   ];
-  const [currentFilter, setCurrentFilter] = useState<PostFilterType>(
-    PostFilterType.Top,
-  );
-  const { data, fetchMore } = useGetPostsQuery({
-    variables: {
-      type: currentFilter,
-      limit: 10,
-    },
-    fetchPolicy: "network-only",
-    notifyOnNetworkStatusChange: true,
-  });
-
-  const posts = data?.posts.data || [];
-  const cursor = data?.posts.pageInfo?.afterCursor || null;
-
-  const { onEndReached } = useScroll({
-    fetchMore,
-    cursor,
-    variables: { type: currentFilter, limit: 10 },
-  });
+  const { posts, currentFilter, setCurrentFilter, onEndReached } = usePosts();
 
   return (
     <View style={styles.root}>
