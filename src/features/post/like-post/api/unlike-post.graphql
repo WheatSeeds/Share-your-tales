@@ -1,0 +1,7 @@
+mutation UnlikePost($id: String!) {
+    postUnlike(input: { id: $id }) {
+        id
+        isLiked
+        likesCount
+    }
+}

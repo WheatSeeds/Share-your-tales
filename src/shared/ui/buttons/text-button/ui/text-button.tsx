@@ -1,13 +1,21 @@
 import React, { ReactNode } from "react";
-import { Pressable, PressableProps, Text } from "react-native";
+import {
+  Pressable,
+  PressableProps,
+  StyleProp,
+  Text,
+  ViewStyle,
+} from "react-native";
 
+import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import { getButtonState } from "../../utils/get-button-state";
-import { textButtonState, textButtonStyles } from "./styles/styles";
+import { ButtonStatus, getStyles } from "./styles/get-styles";
 
-type ButtonProps = PressableProps & {
+type TextButtonProps = PressableProps & {
   variant?: "primary" | "secondary";
   icon?: ReactNode;
   text?: string;
+  style?: StyleProp<ViewStyle>;
 };
 
 const TextButton = ({
@@ -15,31 +23,47 @@ const TextButton = ({
   icon,
   disabled = false,
   variant = "primary",
+  style,
   ...props
-}: ButtonProps) => {
+}: TextButtonProps) => {
+  const { theme } = useTheme();
   return (
-    <Pressable style={textButtonStyles.base} {...props}>
-      {({ pressed }) => (
-        <>
-          {icon}
-          <Text
-            style={[
-              textButtonState[
-                getButtonState({
-                  variant,
-                  isLoading: false,
-                  isDisable: !!disabled,
-                  pressed,
-                }) as keyof typeof textButtonState
-              ],
-              !icon && textButtonStyles.textDecoration,
-              textButtonStyles.text,
-            ]}
-          >
-            {text}
-          </Text>
-        </>
-      )}
+    <Pressable
+      style={({ pressed }) => {
+        const { container } = getStyles({
+          theme,
+          variant,
+          hasIcon: !!icon,
+          style,
+          status: getButtonState({
+            isLoading: false,
+            isDisable: !!disabled,
+            pressed,
+          }) as ButtonStatus,
+        });
+        return container;
+      }}
+      {...props}
+    >
+      {({ pressed }) => {
+        const { textStyles } = getStyles({
+          theme,
+          variant,
+          hasIcon: !!icon,
+          status: getButtonState({
+            isLoading: false,
+            isDisable: !!disabled,
+            pressed,
+          }) as ButtonStatus,
+        });
+
+        return (
+          <>
+            {icon}
+            <Text style={textStyles}>{text}</Text>
+          </>
+        );
+      }}
     </Pressable>
   );
 };

@@ -1,15 +1,11 @@
 import React from "react";
 import { Pressable, PressableProps, Text, View } from "react-native";
 
+import { useTheme } from "../../../../hooks/use-theme/use-theme";
 import { getLoaderComponent } from "../../utils/get-button-loader";
 import { getButtonState } from "../../utils/get-button-state";
 import Loader from "../../utils/loader/ui/loader";
-import {
-  buttonSize,
-  buttonState,
-  buttonStyles,
-  buttonText,
-} from "./styles/styles";
+import { getStyles } from "./styles/get-styles";
 
 type ButtonProps = PressableProps & {
   size: "small" | "medium" | "large";
@@ -27,28 +23,37 @@ const Button = ({
   ...props
 }: ButtonProps) => {
   const LoaderComponent = getLoaderComponent({ size, theme: "light" });
+  const { theme } = useTheme();
 
   return (
     <Pressable
       style={({ pressed }) => {
-        const state = getButtonState({
+        const { container } = getStyles({
+          theme,
           variant,
-          isLoading,
-          isDisable: !!disabled,
-          pressed,
-        }) as keyof typeof buttonState;
+          size,
+          status: getButtonState({
+            isLoading: isLoading,
+            isDisable: !!disabled,
+            pressed,
+          }),
+        });
 
-        return [buttonSize[size], buttonStyles.base, buttonState[state]];
+        return container;
       }}
       {...props}
     >
       {({ pressed }) => {
-        const textState = getButtonState({
-          variant: "text",
-          isLoading,
-          isDisable: !!disabled,
-          pressed,
-        }) as keyof typeof buttonText;
+        const { textStyles } = getStyles({
+          theme,
+          variant,
+          size,
+          status: getButtonState({
+            isLoading: isLoading,
+            isDisable: !!disabled,
+            pressed,
+          }),
+        });
 
         return isLoading ? (
           <Loader>
@@ -57,7 +62,7 @@ const Button = ({
             </View>
           </Loader>
         ) : (
-          <Text style={[buttonText.text, buttonText[textState]]}>{text}</Text>
+          <Text style={textStyles}>{text}</Text>
         );
       }}
     </Pressable>
